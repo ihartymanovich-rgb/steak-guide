@@ -1250,6 +1250,88 @@ html.vt .sheet-box,html.vt .sheet-bg{transition:none!important}
 html.sun{filter:invert(1) hue-rotate(180deg) contrast(1.06);background:#f4ece2}
 html.sun img,html.sun .bgimg,html.sun canvas,html.sun .draw,html.sun .cowsvg,html.sun .steak-lay,html.sun .lvl svg,html.sun .sim-vis svg,html.sun .gq svg,html.sun .hand,html.sun .logo svg,html.sun .rk-e,html.sun .achi span,html.sun .te,html.sun .g-hero,html.sun .igb span,html.sun .sgh span,html.sun .qe:not(.dot){filter:invert(1) hue-rotate(180deg)}
 html.sun .aurora,html.sun #embers{display:none}
+
+/* ======================= v9: вкладка «Покупки», кадры для Instagram в готовке ======================= */
+/* меню на 6 пунктов */
+.nav{grid-template-columns:repeat(6,1fr);width:min(calc(100% - 16px),600px);padding:5px}
+.nav-ind{width:calc((100% - 10px) / 6);top:5px;bottom:5px;left:5px}
+.nav button{font-size:9.6px;padding:7px 0 6px;letter-spacing:-.01em}
+.nav .ic{width:22px;height:22px}
+.ni-cart .wh{fill:currentColor;stroke:none}
+.ni-cart .cplus{stroke-width:2;opacity:0}
+.ni-cart .cb,.ni-cart .wh{transform-origin:center}
+.nav button.on .ni-cart .cb{animation:ncart .9s var(--spring,ease)}
+.nav button.on .ni-cart .wh{animation:nwheel .9s var(--spring,ease)}
+.nav button.on .ni-cart .cplus{animation:nplus 1s ease .35s}
+@keyframes ncart{0%{transform:translateX(-6px)}55%{transform:translateX(2px) rotate(-4deg)}100%{transform:none}}
+@keyframes nwheel{0%{transform:translateX(-6px) rotate(-200deg)}55%{transform:translateX(2px)}100%{transform:none}}
+@keyframes nplus{0%{opacity:0;transform:translateY(3px) scale(.5)}40%{opacity:1;transform:translateY(-1px) scale(1.15)}100%{opacity:0;transform:translateY(-4px)}}
+
+/* выбор стейка */
+.spick h2{margin-bottom:12px}
+.pchips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px 12px;padding:2px 16px 8px;scrollbar-width:none}
+.pchips::-webkit-scrollbar{display:none}
+.pchip{flex:none;width:96px;scroll-snap-align:center;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:16px;background:var(--glass2);border:1px solid var(--line);text-align:center;transition:transform .3s var(--spring,ease),border-color .3s,box-shadow .3s}
+.pchip:active{transform:scale(.94)}
+.pchip b{font-size:12px;line-height:1.15;font-weight:800}
+.pchip.on{border-color:var(--ember);box-shadow:0 0 0 2px rgba(255,122,51,.5),0 10px 24px -12px rgba(255,100,40,.8);transform:translateY(-2px)}
+.pcp{position:relative;display:block;aspect-ratio:4/3;border-radius:11px;overflow:hidden;background:#2a1d15}
+.pcp img,.pcp .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcp svg{position:absolute;inset:0;width:100%}
+.pcard{padding:12px;border-radius:18px;background:linear-gradient(150deg,rgba(255,122,51,.14),rgba(48,38,31,.65) 60%);border:1px solid rgba(255,150,80,.3);margin-bottom:12px;animation:sfade .45s var(--smooth,ease)}
+.pc-t small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ember)}
+.pc-t b{display:block;font:800 18px/1.2 var(--f-display);margin-top:2px}
+.pc-t span{font-size:12px;color:var(--muted)}
+.pcard .servs{margin:12px 0 10px}
+.pmeat{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.pmeat>span{font-size:24px}
+.pmeat b{display:block;font-size:15px}
+.pmeat small{font-size:12px;color:var(--muted)}
+.spick .cta{margin-top:6px}
+.spick .cta:disabled{opacity:.45}
+
+/* кадры для Instagram в шагах */
+.ckph{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px;border-radius:18px;background:linear-gradient(135deg,rgba(225,48,108,.22),rgba(253,180,46,.12));border:1px solid rgba(225,48,108,.45);animation:sfade .5s var(--smooth,ease) .2s both}
+.ckph.got{background:linear-gradient(135deg,rgba(95,211,148,.16),rgba(48,38,31,.5));border-color:rgba(95,211,148,.45)}
+.ckph-ic{font-size:28px;flex:none;animation:float 2.4s ease-in-out infinite}
+.ckph-t{flex:1;min-width:0}
+.ckph-t b{display:block;font-size:15px;color:#fff}
+.ckph-t small{display:block;font-size:12.5px;color:#e8d6cf}
+.ckph-btn{position:relative;flex:none;display:flex;align-items:center;gap:6px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#e1306c,#fd8d32);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;overflow:hidden;box-shadow:0 8px 20px -8px rgba(225,48,108,.8)}
+.ckph-btn .ic{width:18px;height:18px}
+.ckph.got .ckph-btn{padding:0;width:58px;height:58px;background:none;box-shadow:0 0 0 2px var(--ok)}
+.ckph-btn img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.ckcam{cursor:pointer;color:#ff8fb1}
+.cook.fin .cook-nav{display:none}
+/* экран «Готово» */
+.ck-fin{text-align:center;animation:ckr .5s var(--smooth,ease)}
+.ckf-e{font-size:64px;line-height:1;animation:pop .7s var(--spring,ease)}
+.ck-fin h2{margin:10px 0 4px;font:900 28px/1.15 var(--f-display)}
+.ck-fin>p{margin:0;color:#e8ddd1}
+.ckf-ph{display:flex;gap:8px;overflow-x:auto;margin:16px -4px 0;padding:4px 4px 8px;scrollbar-width:none}
+.ckf-ph::-webkit-scrollbar{display:none}
+.ckf-ph figure{flex:none;margin:0;position:relative;width:110px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.5);animation:pop .5s var(--spring,ease) both;animation-delay:calc(var(--k) * 80ms + 200ms)}
+.ckf-ph img{width:100%;height:100%;object-fit:cover}
+.ckf-ph figcaption{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(10,7,5,.65);color:#ffd2b3}
+.ckf-add{flex:none;width:110px;aspect-ratio:3/4;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed rgba(225,48,108,.6);color:#ffb1c8;font-size:12.5px;font-weight:800;cursor:pointer;background:rgba(225,48,108,.08)}
+.ckf-add .ic{width:26px;height:26px}
+.ckf-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ckf-b button{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 8px;border-radius:16px;font-size:15px;font-weight:800;background:rgba(255,255,255,.07);border:1px solid var(--line2)}
+.ckf-b button span{font-size:20px}
+.ckf-b button:first-child{background:linear-gradient(135deg,#e1306c,#fd8d32);border-color:transparent;color:#fff;box-shadow:0 10px 24px -10px rgba(225,48,108,.8)}
+.ckf-b button:disabled{opacity:.4}
+.ck-fin .ghostbtn{margin-top:10px}
+
+/* v9b */
+/* в выборе продуктов галочка = «купить» (без зачёркивания), снятая = «уже есть дома» */
+.spick .ing input:checked+span{text-decoration:none;color:var(--fg)}
+.spick .ing input:not(:checked)+span{text-decoration:line-through;color:var(--dim)}
+.spick .ing label:has(input:not(:checked)){opacity:.62}
+/* подсказка кадра на экране «Готово» */
+.ck-fin .ckph{text-align:left;margin:16px 0 0}
+.ckf-save{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:12px;border-radius:14px;font-size:14px;font-weight:800;color:#ffd2b3;background:rgba(255,255,255,.05);border:1px dashed rgba(255,150,80,.45)}
+.ckf-save .ic{width:17px;height:17px;color:var(--ember)}
+.ckf-add small{font-size:10.5px;font-weight:600;color:#e9a9bd;opacity:.85;text-align:center;padding:0 6px}
 </style>
 <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('sg-splash')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('splash-on')}catch(e){}</script>
 </head>
@@ -1569,6 +1651,12 @@ html.sun .aurora,html.sun #embers{display:none}
   </section>
 </section>
 
+<section class="pane" data-pane="shop" hidden>
+  <header class="phead"><span class="kicker"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11.5l2-8H6.2"/></svg> Покупки</span><h1>Что купить</h1><p>Выберите стейк и число порций — соберу список продуктов</p></header>
+  <section class="glass spick" id="shopPick"></section>
+  <section class="glass shopb" id="shopBox"></section>
+</section>
+
 <section class="pane" data-pane="fun" hidden>
   <header class="phead"><span class="kicker"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg> Игры</span><h1>Поиграем?</h1><p>Подбор стейка, рулетка, угадай прожарку и проверка на ощупь</p></header>
   <div class="funnav" id="funNav"><button data-fun="quiz" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>Подбор</button><button data-fun="wheel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.2"/><circle cx="16" cy="16" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="16" cy="8" r="1.2"/><circle cx="8" cy="16" r="1.2"/></svg>Рулетка</button><button data-fun="guess"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>Угадай</button><button data-fun="touch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0V14a8 8 0 0 1-8 8h-1a7 7 0 0 1-6-3.4L3 15.5a1.6 1.6 0 0 1 2.6-1.8L8 16"/></svg>На ощупь</button></div>
@@ -1581,7 +1669,6 @@ html.sun .aurora,html.sun #embers{display:none}
 <section class="pane" data-pane="me" hidden>
   <header class="phead"><span class="kicker"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Мои</span><h1>Мой гриль</h1><p>Звание, награды, журнал стейков и настройки</p></header>
   <section class="glass rank" id="rank"></section>
-  <section class="glass shopb" id="shopBox"></section>
   <section class="glass igs" id="igStudio"></section>
   <section class="glass jour"><div class="jhead"><h2>Мои стейки</h2><button class="jadd rp" id="jAdd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Записать</button></div><div class="jlist" id="jList"></div></section>
   <section class="glass"><h2>Награды <span class="achn" id="achN"></span></h2><div class="ach" id="achGrid"></div></section>
@@ -1600,7 +1687,7 @@ html.sun .aurora,html.sun #embers{display:none}
 </div>
 <div class="cook" id="cook" hidden role="dialog" aria-modal="true" aria-label="Готовим по шагам">
   <div class="cook-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="cook-top"><button class="cbtn" data-cook-close aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="cook-title"><small id="ckKick"></small><b id="ckTitle"></b></div><button class="cbtn" id="ckVoice" aria-label="Голос"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
+  <div class="cook-top"><button class="cbtn" data-cook-close aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="cook-title"><small id="ckKick"></small><b id="ckTitle"></b></div><label class="cbtn rp ckcam" aria-label="Сфоткать для Instagram"><input type="file" accept="image/*" capture="environment" data-ckph="extra" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg></label><button class="cbtn" id="ckVoice" aria-label="Голос"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
   <div class="cook-prog" id="ckProg"></div>
   <div class="cook-stage" id="ckStage"></div>
   <div class="cook-nav"><button class="ghost rp" id="ckPrev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Назад</button><button class="go rp" id="ckNext">Дальше<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -1614,6 +1701,7 @@ html.sun .aurora,html.sun #embers{display:none}
   <button data-tab="steaks" class="on"><svg class="ic ni ni-steak" viewBox="0 0 24 24" aria-hidden="true"><g class="nb"><path d="M4.5 9.5C5.5 5.5 10 3.5 14.5 4.2S21 8.5 20 12.5s-4.5 7.5-9.5 7.5S3 17.5 4 13.5c.2-1.4.3-2.6.5-4z"/><ellipse cx="13" cy="11" rx="2.2" ry="1.6"/></g><path class="stm s1" d="M8 3.6c-.8.8.8 1.6 0 2.4"/><path class="stm s2" d="M12 2.6c-.8.8.8 1.6 0 2.4"/><path class="stm s3" d="M16 3.6c-.8.8.8 1.6 0 2.4"/></svg><span>Стейки</span></button>
   <button data-tab="done"><svg class="ic ni ni-thermo" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path class="merc" d="M12 16.5V8"/><circle class="bulb" cx="12" cy="17.6" r="1.7"/></svg><span>Прожарка</span></button>
   <button data-tab="timer"><svg class="ic ni ni-timer" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M9 2.5h6M12 2.5V6"/><path class="hand" d="M12 13.5V9"/><circle cx="12" cy="13.5" r=".8" class="pivot"/></svg><span>Таймер</span></button>
+  <button data-tab="shop"><svg class="ic ni ni-cart" viewBox="0 0 24 24" aria-hidden="true"><g class="cb"><path d="M2 3h3l2.5 12h11.5l2-8H6.2"/></g><circle cx="9" cy="20" r="1.5" class="wh"/><circle cx="18" cy="20" r="1.5" class="wh"/><path class="cplus" d="M13 7v4M11 9h4"/></svg><span>Покупки</span></button>
   <button data-tab="fun"><svg class="ic ni ni-dice" viewBox="0 0 24 24" aria-hidden="true"><g class="dc"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.1" class="pip"/><circle cx="15" cy="15" r="1.1" class="pip"/><circle cx="12" cy="12" r="1.1" class="pip"/><circle cx="15" cy="9" r="1.1" class="pip"/><circle cx="9" cy="15" r="1.1" class="pip"/></g></svg><span>Игры</span></button>
   <button data-tab="me"><svg class="ic ni ni-trophy" viewBox="0 0 24 24" aria-hidden="true"><g class="tr"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></g><path class="shine" d="M9 5.5l-1 4"/><path class="spk" d="M19.5 2.5v2M18.5 3.5h2"/></svg><span>Мои</span></button>
 </nav>
@@ -1803,7 +1891,7 @@ html.sun .aurora,html.sun #embers{display:none}
   }
 
   // ---------------- вкладки ----------------
-  const TABS = ['steaks', 'done', 'timer', 'fun', 'me'];
+  const TABS = ['steaks', 'done', 'timer', 'shop', 'fun', 'me'];
   let tab = null; const scrolls = {};
   function setTab(t) {
     if (!TABS.includes(t)) t = 'steaks';
@@ -2095,7 +2183,41 @@ ${kbjuHTML(c)}
   // ---------------- режим готовки по шагам ----------------
   const cook = (() => {
     const el = $('#cook'), stage = $('#ckStage'), prog = $('#ckProg');
-    let steps = [], i = 0, run = null, tickId = 0, autoT = 0, curCook = {};
+    let steps = [], i = 0, run = null, tickId = 0, autoT = 0, curCook = {}, moments = {}, photos = {}, extra = [], fin = false, used = false;
+    // моменты для кадров в Instagram
+    const MOM = { raw: ['Сырой стейк', 'Мраморность и цвет до жарки — кадр «до»'], fire: ['На огне', 'Корочка, масло, дымок — самый сочный кадр'], cut: ['Разрез', 'Нарежьте поперёк волокон и покажите прожарку крупным планом'], serve: ['Подача', 'Готовое блюдо на тарелке или доске'] };
+    const LBL = { raw: 'Сырой', fire: 'На огне', cut: 'Разрез', serve: 'Подача', extra: 'Кадр' };
+    function assignMoments(list, nMain) {
+      // сырой — всегда первый шаг; «на огне» — первая обжарка; «разрез» и «подача» — только если шаг о них,
+      // иначе их предложит экран «Готово» (резать стейк во время отдыха нельзя)
+      const m = { 0: 'raw' }, find = (re, from) => { for (let k = Math.max(1, from); k < nMain; k++) if (!m[k] && re.test(list[k])) return k; return -1; };
+      let f = find(/(обжар|жарьте|на угл|над угл|гриль|чугун|сковород|шампур|раскалите)/i, 1);
+      if (f < 0) f = find(/(переворач|пеките|на решётк|положите)/i, 1);
+      if (f > 0) m[f] = 'fire';
+      const cu = find(/(нарежьте|разрежьте|нарезк|срежьте|срезайте|ломтями|медальонами|режьте)/i, f + 1);
+      if (cu > 0) m[cu] = 'cut';
+      const sv = nMain - 1;
+      if (sv > 0 && !m[sv] && /(полейте|посыпьте|подавайте|выложите|соберите|на тарелк|на доск|подач)/i.test(list[sv])) m[sv] = 'serve';
+      return m;
+    }
+    const photoList = () => ['raw', 'fire', 'cut', 'serve'].filter(k => photos[k]).map(k => ({ m: k, label: LBL[k], src: photos[k] })).concat(extra.map(src => ({ m: 'extra', label: LBL.extra, src })));
+    const keepAsk = () => { const n = photoList().length; return !n || used || confirm(`Закрыть режим готовки? Снятые кадры (${n}) не сохранятся — сначала сохраните их в «Фото» или соберите пост.`); };
+    const shrink = file => new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .85)); }; im.onerror = no; im.src = u; });
+    const cardHTML = mo => `<div class="ckph${photos[mo] ? ' got' : ''}"><span class="ckph-ic">📸</span><div class="ckph-t"><b>Кадр для Instagram: ${MOM[mo][0]}</b><small>${photos[mo] ? 'Готово! Можно переснять' : MOM[mo][1]}</small></div><label class="ckph-btn rp"><input type="file" accept="image/*" capture="environment" data-ckph="${mo}" hidden>${photos[mo] ? `<img src="${photos[mo]}" alt="">` : icon('camera') + '<span>Сфоткать</span>'}</label></div>`;
+    const promptHTML = k => moments[k] ? cardHTML(moments[k]) : '';
+    function showFinish(first) {
+      fin = true; el.classList.add('fin'); stopRun(); clearTimeout(autoT);
+      const list = photoList(), n = list.length, need = ['cut', 'serve'].find(k => !photos[k]);
+      prog.innerHTML = steps.map(() => '<i class="done"></i>').join('');
+      stage.innerHTML = `<div class="ck-fin"><div class="ckf-e">🎉</div><h2>Готово! Приятного аппетита</h2>
+<p>${n ? `Вы сняли ${n} ${n === 1 ? 'кадр' : n < 5 ? 'кадра' : 'кадров'} — соберём красивый пост?` : 'Сделайте пару кадров — и соберём красивый пост'}</p>
+${need ? cardHTML(need) : ''}
+${n ? `<div class="ckf-ph">${list.map((p, k) => `<figure style="--k:${k}"><img src="${p.src}" alt=""><figcaption>${p.label}</figcaption></figure>`).join('')}<label class="ckf-add rp"><input type="file" accept="image/*" data-ckph="extra" hidden>${icon('camera')}<span>Ещё фото</span><small>камера или галерея</small></label></div>` : ''}
+${n ? `<button class="ckf-save rp" data-cookig="save">${icon('share')}<span>Сохранить кадры в «Фото» (${n})</span></button>` : ''}
+<div class="ckf-b"><button class="rp" data-cookig="story"><span>📱</span><b>Сторис</b></button><button class="rp" data-cookig="collage"${n ? '' : ' disabled'}><span>🧩</span><b>Коллаж</b></button><button class="rp" data-cookig="carousel"><span>🖼️</span><b>Карусель</b></button><button class="rp" data-cookig="journal"><span>📖</span><b>В журнал</b></button></div>
+<button class="ghostbtn rp" data-cook-close2>Закрыть</button></div>`;
+      if (first && need === 'cut') fx.say('Нарежьте стейк поперёк волокон и сфоткайте разрез для Instagram.', true);
+    }
     function parse(text) {
       const re = /(\d+(?:[,.]\d+)?)(?:\s*[–-]\s*(\d+(?:[,.]\d+)?))?\s*(секунд\S*|сек\b|минут\S*|мин\b|час\S*|ч\b)/gi;
       let m;
@@ -2119,6 +2241,7 @@ ${kbjuHTML(c)}
       } else { const m = c.methods[+kind.slice(1)]; title = m.name; list = m.steps.slice(); }
       steps = list.map(t => ({ t, tm: parse(t), temp: tempOf(t) }));
       curCook = { id, kind };
+      moments = assignMoments(list, kind === 'r' ? c.recipe.steps.length : list.length); photos = {}; extra = []; fin = false; used = false; el.classList.remove('fin');
       $('#ckKick').textContent = c.name; $('#ckTitle').textContent = title;
       el.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('open')));
       document.documentElement.classList.add('lock');
@@ -2145,7 +2268,7 @@ ${kbjuHTML(c)}
       const ring = s.tm ? `<div class="ck-ring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle class="rbg" cx="110" cy="110" r="96"/><circle class="rfg" cx="110" cy="110" r="96" id="ckRing"/></svg>
 <div class="rin"><div class="tphase" id="ckPh"></div><div class="ttime" id="ckTime"></div><button class="ck-go rp" id="ckGo"></button></div></div>` : '';
       stage.innerHTML = `<div class="ck-step from-${dir || 'r'}"><div class="ck-n">Шаг ${i + 1} из ${steps.length}</div><p class="ck-t">${esc(s.t)}</p>
-${s.temp ? `<div class="tpchip big">${icon('thermo')}TempPro: Target <b>${s.temp}°</b></div>` : ''}${ring}
+${promptHTML(i)}${s.temp ? `<div class="tpchip big">${icon('thermo')}TempPro: Target <b>${s.temp}°</b></div>` : ''}${ring}
 ${s.tm ? '' : '<div class="ck-tap">Нажмите «Дальше», когда будете готовы</div>'}</div>`;
       $('#ckPrev').disabled = i === 0;
       $('#ckNext').innerHTML = i === steps.length - 1 ? 'Готово' + icon('check') : 'Дальше' + icon('next');
@@ -2154,6 +2277,7 @@ ${s.tm ? '' : '<div class="ck-tap">Нажмите «Дальше», когда �
         drawRun();
       }
       fx.say(`Шаг ${i + 1}. ${s.t}`, queue);
+      if (moments[i] && !photos[moments[i]]) fx.say('Хороший кадр для Instagram — сфоткайте.', true);
     }
     function drawRun() {
       if (!run) return;
@@ -2193,21 +2317,34 @@ ${s.tm ? '' : '<div class="ck-tap">Нажмите «Дальше», когда �
       bus.emit('cook:done', { cut: curCook.id, kind: curCook.kind, title: $('#ckTitle').textContent });
       alarm('Приятного аппетита!', 'Режьте поперёк волокон', 'Готово! Приятного аппетита!');
       const r = stage.getBoundingClientRect(); fx.sparks(r.left + r.width / 2, r.top + r.height / 3, 40, 170);
+      setTimeout(() => showFinish(true), 900);
     }
     $('#ckPrev').addEventListener('click', () => { if (i > 0) { buzz(6); show(i - 1, 'l'); } });
-    $('#ckNext').addEventListener('click', () => { buzz(6); if (i < steps.length - 1) show(i + 1, 'r'); else { finish(); setTimeout(() => close(), 2600); } });
+    $('#ckNext').addEventListener('click', () => { buzz(6); if (i < steps.length - 1) show(i + 1, 'r'); else finish(); });
     $('#ckVoice').addEventListener('click', () => { fx.setVoice(!fx.isVoice()); voiceBtn(); if (fx.isVoice()) fx.say('Голос включён'); });
-    $('[data-cook-close]').addEventListener('click', () => close());
-    stage.addEventListener('click', e => { if (e.target.closest('#ckGo')) { if (run && run.running) pauseRun(); else startRun(); } });
+    $('[data-cook-close]').addEventListener('click', () => { if (keepAsk()) close(); });
+    stage.addEventListener('click', e => { if (e.target.closest('#ckGo')) { if (run && run.running) pauseRun(); else startRun(); return; } if (e.target.closest('[data-cookig]')) used = true; if (e.target.closest('[data-cook-close2]') && keepAsk()) close(); });
+    el.addEventListener('change', async e => {
+      const inp = e.target.closest('[data-ckph]'); if (!inp) return;
+      const f = inp.files && inp.files[0]; if (!f) return;
+      try {
+        const src = await shrink(f), m = inp.dataset.ckph;
+        if (m === 'extra') extra.push(src); else photos[m] = src; used = false;
+        buzz([12, 40, 12]); fx.burstAt(inp.parentElement, 14, 60);
+        if (window.SG2) SG2.toast('Кадр сохранён', 'В конце соберём из него сторис или коллаж', '📸', { ms: 2400 });
+        if (fin) showFinish(); else { const box = $('.ckph', stage); if (box) box.outerHTML = promptHTML(i); }
+      } catch (er) { /* не открылось фото */ }
+      inp.value = '';
+    });
     (() => { // свайп влево/вправо — шаги
       let x0 = null, y0 = 0;
       stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
       stage.addEventListener('touchend', e => {
-        if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+        if (x0 == null || fin) { x0 = null; return; } const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
         if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0 && i < steps.length - 1) show(i + 1, 'r'); else if (dx > 0 && i > 0) show(i - 1, 'l'); }
       });
     })();
-    return { open, close };
+    return { open, close, photos: () => ({ cut: curCook.id, list: photoList() }) };
   })();
 
   // ---------------- симулятор прожарки ----------------
@@ -2533,7 +2670,7 @@ ${res.map((r, k) => { const m = Math.max(55, Math.round(97 * r.s / top)), v = va
     return { render() { if (!box.innerHTML) render(); } };
   })();
 
-  window.SG = { D, byId, fx, bus, store, buzz, esc, icon, nf, pic, vals, verdict, best, bestLvl, lvTxt, fmt, pct, sideSec, restSec, defTh, defW, reduce, $, $$, openSheet: (id) => openSheet(id), setTab: t => setTab(t), markLoaded, revealScan, sheetOpen: () => sheetOpen() };
+  window.SG = { D, byId, fx, bus, store, buzz, esc, icon, nf, pic, vals, verdict, best, bestLvl, lvTxt, fmt, pct, sideSec, restSec, defTh, defW, reduce, $, $$, openSheet: (id) => openSheet(id), cookPhotos: () => cook.photos(), setTab: t => setTab(t), markLoaded, revealScan, sheetOpen: () => sheetOpen() };
 
   if (store.get('cowUsed', 0) && $('.cow')) $('.cow').classList.add('used');
 
@@ -2842,6 +2979,7 @@ ${e.rating ? `<div class="jstars">${starRow(e.rating)}</div>` : ''}${e.note ? `<
 <label class="field"><span>Заметка</span><textarea id="jfNote" rows="3" placeholder="Где брали мясо, как жарили, что понравилось"></textarea></label>
 <label class="jfphoto rp"><input type="file" accept="image/*" id="jfPhoto" hidden><span class="jfph-in">${icon('camera')}<b>Добавить фото</b><small>с камеры или из галереи</small></span><img id="jfPrev" alt="" hidden></label>
 <button class="cta rp" id="jfSave">${icon('check')}Сохранить</button>`, 'mform');
+      if (pre.photo) { f.photo = pre.photo; const im0 = $('#jfPrev', box); im0.src = pre.photo; im0.hidden = false; $('.jfph-in', box).classList.add('has'); }
       const setStars = n => { f.rating = n; $$('#jfStars button', box).forEach((b, k) => b.classList.toggle('on', k < n)); };
       $('#jfCut', box).addEventListener('change', e => { const c = byId[e.target.value]; f.cut = c.id; f.lvl = bestLvl(c); $('#jfW', box).value = SG.defW(c); $('#jfTh', box).value = SG.defTh(c); $$('#jfLv button', box).forEach(b => b.classList.toggle('on', +b.dataset.v === f.lvl)); });
       $('#jfLv', box).addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; f.lvl = +b.dataset.v; $$('#jfLv button', box).forEach(x => x.classList.toggle('on', x === b)); buzz(5); });
@@ -3239,6 +3377,7 @@ ${window.SGX && SGX.settingsRows ? SGX.settingsRows() : ''}
     files.forEach(f => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); });
     return true;
   };
+  const dataFile = (src, name) => { const [h, b64] = src.split(','), bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new File([u], name, { type: (h.match(/:(.*?);/) || [])[1] || 'image/jpeg' }); };
   const copyText = async t => { try { await navigator.clipboard.writeText(t); toast('Скопировано', 'Вставьте в Instagram или мессенджер', '📋'); } catch (e) { toast('Не удалось скопировать', 'Выделите текст и скопируйте вручную', '📋'); } };
 
   // ======================= СПИСОК ПОКУПОК =======================
@@ -3258,7 +3397,7 @@ ${window.SGX && SGX.settingsRows ? SGX.settingsRows() : ''}
   function addLines(lines, src) {
     let n = 0; const have = new Set(list.map(x => x.t.toLowerCase()));
     lines.forEach(t => { t = String(t).trim(); if (!t || have.has(t.toLowerCase())) return; list.push({ id: uid(), t, dep: depOf(t), done: false, src: src || '' }); have.add(t.toLowerCase()); n++; });
-    save(); toast(n ? `Добавлено в список: ${n}` : 'Уже в списке', n ? 'Список покупок во вкладке «Мои»' : 'Эти продукты уже есть', '🛒', { btn: n ? 'Открыть' : null, onBtn: () => { SG.setTab('me'); setTimeout(() => $('#shopBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 350); } });
+    save(); toast(n ? `Добавлено в список: ${n}` : 'Уже в списке', n ? 'Список — во вкладке «Покупки»' : 'Эти продукты уже есть', '🛒', { btn: n && SG.D && document.querySelector('[data-pane="shop"]').hidden ? 'Открыть' : null, onBtn: () => { if (SG.sheetOpen()) history.back(); SG.setTab('shop'); setTimeout(() => $('#shopBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 400); } });
     buzz(10); return n;
   }
   SGX.addLines = addLines;
@@ -3280,32 +3419,54 @@ ${window.SGX && SGX.settingsRows ? SGX.settingsRows() : ''}
     $('#svAdd', box).addEventListener('click', () => { const pick = $$('#svList li', box).filter(li => $('input', li).checked).map(li => $('span', li).textContent); addLines(pick, c.name); modal.close(); });
     draw();
   }
-  let calc = store.get('meatCalc', { g: 4, a: 300, cut: 'ribeye' });
+  // ---------- выбор стейка: что купить под конкретное блюдо ----------
+  let pickCut = store.get('pickCut', 'ribeye'), pickServ = store.get('pickServ', 2), pickOff = new Set();
+  if (!byId[pickCut]) pickCut = 'ribeye';
+  function renderPick(scrollTo) {
+    const box = $('#shopPick'); if (!box) return;
+    const c = byId[pickCut], per = c.bone ? 400 : 250, meatG = pickServ * per, pcs = Math.max(1, Math.round(meatG / SG.defW(c))), eat = c.bone ? .78 : 1;
+    const lines = recipeLines(c, pickServ), groups = {};
+    lines.forEach((t, k) => { const d = depOf(t); (groups[d] = groups[d] || []).push([t, k]); });
+    const order = DEPS.map(d => d[0]).concat(['other']).filter(k => groups[k]);
+    const on = lines.filter((_, k) => !pickOff.has(k)).length;
+    box.innerHTML = `<h2>Какой стейк готовим?</h2>
+<div class="pchips" id="pChips">${D.cuts.map(x => `<button class="pchip${x.id === pickCut ? ' on' : ''}" data-pick="${x.id}"><span class="pcp${x.photo ? '' : ' ld'}">${pic(x.id)}</span><b>${esc(x.name)}</b></button>`).join('')}</div>
+<div class="pcard"><div class="pc-t"><small>Рецепт</small><b>${esc(c.recipe.title)}</b><span>${esc(c.recipe.time)}</span></div>
+<div class="servs"><span>Порций</span><div class="g-th"><button data-ps="-1" aria-label="Меньше">−</button><b>${pickServ}</b><button data-ps="1" aria-label="Больше">+</button></div></div>
+<div class="pmeat"><span>🥩</span><div><b>${esc(c.name)}: ≈ ${fmtW(meatG)}</b><small>${pcs} ${pcs === 1 ? 'кусок' : pcs < 5 ? 'куска' : 'кусков'} по ~${fmtW(SG.defW(c))}${c.bone ? ' с костью' : ''} · ≈ ${Math.round(meatG * eat * c.kbju[0] / 100)} ккал</small></div></div></div>
+${order.map(k => `<div class="sgrp"><div class="sgh"><span>${DEPN[k][1]}</span>${DEPN[k][0]}</div><ul class="ing">${groups[k].map(([t, i2]) => `<li><label><input type="checkbox" data-pl="${i2}"${pickOff.has(i2) ? '' : ' checked'}><span>${esc(t)}</span></label></li>`).join('')}</ul></div>`).join('')}
+<button class="cta rp" data-padd${on ? '' : ' disabled'}>${icon('cart')}<span>Добавить в мой список (${on})</span></button>`;
+    if (!D.single) SG.markLoaded(box); else $$('.pcp', box).forEach(p => p.classList.add('ld'));
+    const sel = $('.pchip.on', box); if (sel && scrollTo !== false) { const ch = $('#pChips', box); ch.scrollLeft = sel.offsetLeft - ch.clientWidth / 2 + sel.clientWidth / 2; }
+  }
+  document.addEventListener('click', e => {
+    const box = $('#shopPick'); if (!box || !box.contains(e.target)) return;
+    const keep = () => $('#pChips').scrollLeft;
+    const p = e.target.closest('[data-pick]'); if (p) { pickCut = p.dataset.pick; pickOff = new Set(); store.set('pickCut', pickCut); buzz(6); const sl = keep(); renderPick(false); $('#pChips').scrollLeft = sl; const s2 = $('.pchip.on'); if (s2) s2.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); return; }
+    const ps = e.target.closest('[data-ps]'); if (ps) { pickServ = Math.min(12, Math.max(1, pickServ + +ps.dataset.ps)); store.set('pickServ', pickServ); buzz(5); const sl = keep(); renderPick(false); $('#pChips').scrollLeft = sl; return; }
+    if (e.target.closest('[data-padd]')) { const ln = recipeLines(byId[pickCut], pickServ).filter((_, k) => !pickOff.has(k)); addLines(ln, byId[pickCut].name); setTimeout(() => $('#shopBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 250); }
+  });
+  document.addEventListener('change', e => {
+    const cb = e.target.closest('#shopPick [data-pl]'); if (!cb) return;
+    const k = +cb.dataset.pl; if (cb.checked) pickOff.delete(k); else pickOff.add(k);
+    const on = recipeLines(byId[pickCut], pickServ).length - pickOff.size, b = $('#shopPick [data-padd]'); b.disabled = !on; $('span', b).textContent = `Добавить в мой список (${on})`;
+  });
+
   function renderShop() {
     const box = $('#shopBox'); if (!box) return;
     const left = list.filter(x => !x.done).length;
     const groups = {}; list.forEach(x => { (groups[x.dep] = groups[x.dep] || []).push(x); });
     const order = DEPS.map(d => d[0]).concat(['other']).filter(k => groups[k]);
-    const c = byId[calc.cut] || byId.ribeye, bone = c.bone ? 1.35 : 1, total = calc.g * calc.a * bone, pcs = Math.max(1, Math.ceil(total / SG.defW(c)));
-    box.innerHTML = `<div class="jhead"><h2>Список покупок</h2><span class="achn">${list.length ? `${left} из ${list.length}` : ''}</span></div>
-<details class="calc"${list.length ? '' : ' open'}><summary>${icon('steak')}<span><b>Сколько мяса брать</b><small>калькулятор на компанию</small></span><i class="fxp"></i></summary>
-<div class="calc-in"><div class="crow"><span>Гостей</span><div class="g-th"><button data-cg="-1">−</button><b>${calc.g}</b><button data-cg="1">+</button></div></div>
-<div class="crow"><span>Аппетит</span><div class="seg3">${[[200, 'Лёгкий'], [300, 'Обычный'], [400, 'Голодные']].map(([v, t]) => `<button data-ca="${v}" class="${calc.a === v ? 'on' : ''}">${t}<small>${v} г</small></button>`).join('')}</div></div>
-<label class="field"><span>Стейк</span><select id="calcCut">${D.cuts.map(x => `<option value="${x.id}"${x.id === c.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
-<div class="cres"><b>≈ ${fmtW(Math.round(total / 50) * 50)}</b><span>${pcs} ${pcs === 1 ? 'кусок' : pcs < 5 ? 'куска' : 'кусков'} по ~${fmtW(SG.defW(c))}${c.bone ? ' · с костью +35%' : ''} · ≈ ${Math.round(total * (c.bone ? .78 : 1) * c.kbju[0] / 100)} ккал</span></div>
-<button class="zc-go rp" data-cadd>${icon('plus')}Добавить мясо в список</button></div></details>
+    box.innerHTML = `<div class="jhead"><h2>Мой список</h2><span class="achn">${list.length ? `осталось ${left} из ${list.length}` : ''}</span></div>
 <div class="shop-add"><input id="shopIn" type="text" placeholder="Добавить продукт…" enterkeyhint="done" autocomplete="off"><button class="rp" id="shopPlus" aria-label="Добавить">${icon('plus')}</button></div>
 ${list.length ? order.map(k => `<div class="sgrp"><div class="sgh"><span>${DEPN[k][1]}</span>${DEPN[k][0]}<em>${groups[k].filter(x => !x.done).length}</em></div><ul class="ing">${groups[k].map(x => `<li class="${x.done ? 'done' : ''}"><label><input type="checkbox" data-sid="${x.id}"${x.done ? ' checked' : ''}><span>${esc(x.t)}</span></label><button class="sdel" data-sdel="${x.id}" aria-label="Удалить">${icon('close')}</button></li>`).join('')}</ul></div>`).join('')
-        : '<div class="jempty"><span>🛒</span><p>Пусто. Добавляйте продукты из рецептов («Рецепт» → «В список покупок»), из вечеринки или вручную.</p></div>'}
+        : '<div class="jempty"><span>🛒</span><p>Пока пусто. Выберите стейк выше и нажмите «Добавить в мой список» — или впишите продукт вручную.</p></div>'}
 <div class="shop-acts"><button class="rp" data-sgrill>${icon('fire2')}Чек-лист мангала</button><button class="rp" data-sshare${list.length ? '' : ' disabled'}>${icon('share')}Отправить</button><button class="rp ghost" data-sclean${list.some(x => x.done) ? '' : ' disabled'}>Убрать купленное</button><button class="rp ghost" data-sclear${list.length ? '' : ' disabled'}>Очистить</button></div>`;
   }
   document.addEventListener('click', async e => {
     const box = $('#shopBox'); if (!box || !box.contains(e.target)) return;
     const t = e.target;
     const del = t.closest('[data-sdel]'); if (del) { list = list.filter(x => x.id !== del.dataset.sdel); save(); return; }
-    const cg = t.closest('[data-cg]'); if (cg) { calc.g = Math.min(30, Math.max(1, calc.g + +cg.dataset.cg)); store.set('meatCalc', calc); buzz(5); renderShop(); $('#shopBox .calc').open = true; return; }
-    const ca = t.closest('[data-ca]'); if (ca) { calc.a = +ca.dataset.ca; store.set('meatCalc', calc); buzz(5); renderShop(); $('#shopBox .calc').open = true; return; }
-    if (t.closest('[data-cadd]')) { const c = byId[calc.cut], total = calc.g * calc.a * (c.bone ? 1.35 : 1), pcs = Math.max(1, Math.ceil(total / SG.defW(c))); addLines([`${c.name} — ${pcs} шт., ≈ ${fmtW(Math.round(total / 50) * 50)} (на ${calc.g} чел.)`], 'калькулятор'); return; }
     if (t.closest('#shopPlus')) { const i = $('#shopIn'); if (i.value.trim()) { addLines([i.value.trim()], 'вручную'); } return; }
     if (t.closest('[data-sgrill]')) { addLines(GRILL, 'мангал'); return; }
     if (t.closest('[data-sclean]')) { list = list.filter(x => !x.done); save(); return; }
@@ -3318,7 +3479,6 @@ ${list.length ? order.map(k => `<div class="sgrp"><div class="sgh"><span>${DEPN[
   });
   document.addEventListener('change', e => {
     const cb = e.target.closest('#shopBox [data-sid]'); if (cb) { const it = list.find(x => x.id === cb.dataset.sid); if (it) { it.done = cb.checked; if (cb.checked) { audio.tick(1500); buzz(6); } save(); } return; }
-    const cc = e.target.closest('#calcCut'); if (cc) { calc.cut = cc.value; store.set('meatCalc', calc); renderShop(); $('#shopBox .calc').open = true; }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'shopIn' && e.target.value.trim()) addLines([e.target.value.trim()], 'вручную'); });
 
@@ -3546,17 +3706,21 @@ ${list.length ? order.map(k => `<div class="sgrp"><div class="sgh"><span>${DEPN[
   }
 
   // ======================= КОЛЛАЖ ПРОЦЕССА =======================
-  function collageOpen(cutId) {
+  function collageOpen(cutId, preset, presetLabels) {
     const c = byId[cutId]; let photos = [];
-    const LB = ['Сырой', 'На огне', 'Разрез', 'Подача'];
+    const LB = presetLabels && presetLabels.length ? presetLabels : ['Сырой', 'На огне', 'Разрез', 'Подача'];
     const box = modal.open(`<h2 class="mh2">${icon('camera')}Коллаж процесса</h2><p class="wsub">Выберите до 4 фото по порядку: сырой → на огне → разрез → подача</p>
 <label class="jfphoto rp"><input type="file" accept="image/*" multiple id="colIn" hidden><span class="jfph-in">${icon('camera')}<b>Выбрать фото</b><small>до 4 штук</small></span></label>
 <div class="story-wrap" id="colPrev"></div><div class="story-btns" id="colBtns" hidden><button class="cta rp" id="colShare">${icon('share')}Поделиться</button><button class="ghostbtn rp" id="colSave">Сохранить</button></div>`, 'mstory');
     let file = null;
     $('#colIn', box).addEventListener('change', async e => {
       const fs = [...(e.target.files || [])].slice(0, 4); if (!fs.length) return;
-      $('#colPrev', box).innerHTML = '<div class="story-load">Собираю…</div>';
       photos = await Promise.all(fs.map(f => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(f); })));
+      build();
+    });
+    if (preset && preset.length) { photos = preset.slice(0, 4); $('.jfphoto', box).hidden = true; setTimeout(build, 30); }
+    async function build() {
+      $('#colPrev', box).innerHTML = '<div class="story-load">Собираю…</div>';
       const imgs = (await Promise.all(photos.map(p => loadImg(p).catch(() => null)))).filter(Boolean);
       await fontsReady();
       const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
@@ -3569,7 +3733,7 @@ ${list.length ? order.map(k => `<div class="sgrp"><div class="sgh"><span>${DEPN[
       file = await toFile(cv, `steak-collage.jpg`);
       $('#colPrev', box).innerHTML = `<img class="story-img wide" src="${URL.createObjectURL(file)}" alt="Коллаж">`; $('#colBtns', box).hidden = false;
       prog.xp(10, 'Коллаж процесса');
-    });
+    }
     box.addEventListener('click', e => {
       if (e.target.closest('#colShare') && file) shareOrSave([file], 'Мой стейк');
       if (e.target.closest('#colSave') && file) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); }
@@ -3672,8 +3836,21 @@ ${list.length ? order.map(k => `<div class="sgrp"><div class="sgh"><span>${DEPN[
   });
 
   // ======================= СТАРТ =======================
-  bus.on('tab', t => { if (t === 'me') { renderShop(); renderIG(); } });
-  renderShop(); renderIG(); S2.renderSettings();
+  // ======================= ЭКРАН «ГОТОВО» В РЕЖИМЕ ГОТОВКИ =======================
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-cookig]'); if (!b || b.disabled) return;
+    const st = SG.cookPhotos(), cut = st.cut, ls = st.list;
+    const bestP = (ls.find(p => p.m === 'serve') || ls.find(p => p.m === 'cut') || ls.find(p => p.m === 'fire') || ls[ls.length - 1] || {}).src || null;
+    const k = b.dataset.cookig; buzz(8);
+    if (k === 'story') storyOpen({ cut, photo: bestP, ts: Date.now() });
+    if (k === 'collage') collageOpen(cut, ls.map(p => p.src), ls.map(p => p.label));
+    if (k === 'carousel') carouselOpen({ cut, photo: bestP, ts: Date.now() });
+    if (k === 'journal') S2.journal.form({ cut, photo: bestP });
+    if (k === 'save' && ls.length) shareOrSave(ls.map((p, i) => dataFile(p.src, `steak-${cut}-${i + 1}.jpg`)), 'Мой стейк');
+  });
+
+  bus.on('tab', t => { if (t === 'shop') { renderPick(); renderShop(); } if (t === 'me') renderIG(); });
+  renderShop(); renderPick(); renderIG(); S2.renderSettings();
 })();
 </script>
 </body>

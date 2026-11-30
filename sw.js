@@ -1,4 +1,4 @@
-const C='steak-v1796071115';
+const C='steak-v1796073041';
 const FILES=["./","index.html","manifest.webmanifest","apple-touch-icon.png","icon-192.png","icon-512.png","photos/filet.jpg","photos/ribeye.jpg","photos/cowboy.jpg","photos/tomahawk.jpg","photos/strip.jpg","photos/porter.jpg","photos/picanha.jpg","photos/topsirloin.jpg","photos/tritip.jpg","photos/flatiron.jpg","photos/denver.jpg","photos/chuckroll.jpg","photos/shortrib.jpg","photos/skirt.jpg","photos/hanger.jpg","photos/flank.jpg","photos/tbone.jpg","photos/chateau.jpg","photos/bavette.jpg","photos/lv1.jpg","photos/lv2.jpg","photos/lv3.jpg","photos/lv5.jpg","fonts/Manrope-normal-cyrillic.woff2","fonts/Manrope-normal-latin.woff2","fonts/PlayfairDisplay-italic-cyrillic.woff2","fonts/PlayfairDisplay-italic-latin.woff2","fonts/PlayfairDisplay-normal-cyrillic.woff2","fonts/PlayfairDisplay-normal-latin.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
