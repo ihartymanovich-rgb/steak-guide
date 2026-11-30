@@ -1165,6 +1165,91 @@ html.vt .sheet-box,html.vt .sheet-bg{transition:none!important}
 .fxb{padding:0 14px 12px;animation:sfade .45s var(--smooth,ease)}
 .fxb p{margin:6px 0 0;font-size:13.5px;color:#e2d7cb}
 .fxb b{color:#ffcfae}
+
+/* ======================= v8: покупки, студия Instagram, «Солнце» ======================= */
+.racts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.racts button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 6px;border-radius:14px;font-weight:800;font-size:13.5px;background:var(--glass2);border:1px solid var(--line2);text-align:center}
+.racts .ic{width:17px;height:17px;color:var(--ember)}
+.mynote{width:100%;background:var(--glass2);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;color:var(--fg);font:500 15px/1.45 var(--f-body);outline:none;resize:vertical}
+.mynote:focus{border-color:rgba(255,122,51,.6);box-shadow:0 0 0 4px rgba(255,122,51,.12)}
+.servs{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;font-weight:800}
+.servs .g-th b{min-width:40px;font-size:16px}
+/* список покупок */
+.calc{border-radius:18px;background:var(--glass2);border:1px solid var(--line);margin-bottom:12px;overflow:hidden}
+.calc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+.calc summary::-webkit-details-marker{display:none}
+.calc summary>.ic{width:34px;height:34px;padding:7px;border-radius:12px;background:var(--grad);color:var(--ink);stroke-width:2}
+.calc summary span{flex:1}
+.calc summary b{display:block;font-size:15px}
+.calc summary small{display:block;font-size:12px;color:var(--muted)}
+.calc[open] .fxp::after{transform:rotate(0)}
+.calc-in{padding:0 14px 14px;animation:sfade .4s var(--smooth,ease)}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-weight:700;font-size:14px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;max-width:250px}
+.seg3 button{padding:7px 2px;border-radius:11px;font-size:12px;font-weight:800;text-align:center;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.seg3 button small{display:block;font-size:10px;color:var(--muted);font-weight:600}
+.seg3 button.on{background:var(--grad);color:var(--ink);border-color:transparent}
+.seg3 button.on small{color:#5a2a10}
+.cres{padding:12px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.cres b{display:block;font:900 30px/1.1 var(--f-display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cres span{font-size:12.5px;color:var(--muted)}
+.shop-add{display:flex;gap:8px;margin-bottom:12px}
+.shop-add input{flex:1;min-width:0;background:var(--glass2);border:1px solid var(--line2);border-radius:14px;padding:11px 14px;color:var(--fg);font:600 16px var(--f-body);outline:none}
+.shop-add input:focus{border-color:rgba(255,122,51,.6)}
+.shop-add button{width:46px;border-radius:14px;display:grid;place-items:center;background:var(--grad);color:var(--ink)}
+.shop-add .ic{stroke-width:2.6}
+.sgrp{margin-bottom:12px}
+.sgh{display:flex;align-items:center;gap:8px;margin:4px 2px 7px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sgh span{font-size:17px}
+.sgh em{margin-left:auto;font-style:normal;color:var(--ember)}
+.sgrp li{position:relative;display:flex;align-items:center;gap:6px;transition:opacity .3s}
+.sgrp li label{flex:1}
+.sgrp li.done{opacity:.55}
+.sdel{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--dim)}
+.sdel .ic{width:15px;height:15px}
+.shop-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.shop-acts button{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:13px;font-size:13px;font-weight:800;background:var(--glass2);border:1px solid var(--line2);text-align:center}
+.shop-acts .ic{width:16px;height:16px;color:var(--ember)}
+.shop-acts .ghost{color:var(--muted)}
+.shop-acts button:disabled{opacity:.4}
+/* студия Instagram */
+.igs{background:linear-gradient(150deg,rgba(225,48,108,.16),rgba(253,180,46,.08) 50%,rgba(34,27,22,.7) 80%);border-color:rgba(225,48,108,.35)}
+.igsel{display:flex;gap:8px;margin-bottom:12px}
+.igsel select{flex:1;min-width:0}
+.igph{flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line2);font-size:13px;font-weight:800;cursor:pointer;overflow:hidden;position:relative}
+.igph img{width:34px;height:34px;border-radius:9px;object-fit:cover}
+.igph.has{border-color:rgba(225,48,108,.6)}
+.iggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.igb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:13px;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid var(--line2);text-align:left;transition:transform .25s var(--smooth,ease)}
+.igb:active{transform:scale(.96)}
+.igb span{font-size:26px;line-height:1;margin-bottom:4px}
+.igb b{font-size:15px}
+.igb small{font-size:12px;color:var(--muted)}
+.igb.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}
+.igb.wide span{margin:0}
+.igb.wide small{margin-left:auto}
+.stys{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}
+.stys::-webkit-scrollbar{display:none}
+.stys button{flex:none;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:800;background:var(--glass2);border:1px solid var(--line2)}
+.stys button.on{background:var(--grad);color:var(--ink);border-color:transparent}
+.stys button[style]{border-color:var(--c)}
+.stys button[style].on{background:var(--c);color:#fff}
+.story-img.wide{width:min(92%,420px)}
+.story-img.chk{background:repeating-conic-gradient(#2a211b 0 25%,#1a1411 0 50%) 0 0/24px 24px;padding:8px}
+.capbox{margin-top:16px;padding:12px;border-radius:18px;background:var(--glass2);border:1px solid var(--line)}
+.caph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.caph button{font-size:12.5px;font-weight:800;color:var(--ember);padding:4px 8px}
+.capbox textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;color:var(--fg);font:500 14px/1.45 var(--f-body);resize:vertical;outline:none}
+.capbox .ghostbtn,.capbox .story-btns{margin-top:8px}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 10px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car img{flex:none;width:72%;max-width:320px;border-radius:16px;scroll-snap-align:center;box-shadow:0 14px 34px rgba(0,0,0,.5);animation:pop .5s var(--smooth,ease) both}
+.car img:nth-child(2){animation-delay:.08s}.car img:nth-child(3){animation-delay:.16s}.car img:nth-child(4){animation-delay:.24s}
+
+/* режим «Солнце»: светлая контрастная тема (инверсия с возвратом фото и рисунков) */
+html.sun{filter:invert(1) hue-rotate(180deg) contrast(1.06);background:#f4ece2}
+html.sun img,html.sun .bgimg,html.sun canvas,html.sun .draw,html.sun .cowsvg,html.sun .steak-lay,html.sun .lvl svg,html.sun .sim-vis svg,html.sun .gq svg,html.sun .hand,html.sun .logo svg,html.sun .rk-e,html.sun .achi span,html.sun .te,html.sun .g-hero,html.sun .igb span,html.sun .sgh span,html.sun .qe:not(.dot){filter:invert(1) hue-rotate(180deg)}
+html.sun .aurora,html.sun #embers{display:none}
 </style>
 <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('sg-splash')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('splash-on')}catch(e){}</script>
 </head>
@@ -1860,9 +1945,11 @@ html.vt .sheet-box,html.vt .sheet-bg{transition:none!important}
     const r = c.recipe;
     return `<div class="rec"><div class="rec-h"><h3>${esc(r.title)}</h3><p>${esc(r.sub)}</p><span class="rtime">${icon('clock')}${esc(r.time)}</span></div>
 <button class="cookbtn rp" data-cook="r">${icon('chef')}<span><b>Готовить по шагам</b><small>крупный текст, таймеры и голос</small></span>${icon('next')}</button>
+<div class="racts"><button class="rp" data-act="shop" data-id="${c.id}">${icon('cart')}В список покупок</button><button class="rp" data-act="ig" data-id="${c.id}">${icon('share')}Для Instagram</button></div>
 <h4>Ингредиенты</h4><ul class="ing">${r.ing.map(x => `<li><label><input type="checkbox"><span>${esc(x)}</span></label></li>`).join('')}</ul>
 <h4>Как готовить</h4><ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-<div class="sauce"><div class="sauce-h">${icon('bowl')}${esc(r.sauce.name)}</div><ul>${r.sauce.ing.map(x => `<li>${esc(x)}</li>`).join('')}</ul><ol class="steps">${r.sauce.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div></div>`;
+<div class="sauce"><div class="sauce-h">${icon('bowl')}${esc(r.sauce.name)}</div><ul>${r.sauce.ing.map(x => `<li>${esc(x)}</li>`).join('')}</ul><ol class="steps">${r.sauce.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+<h4>Мои заметки</h4><textarea class="mynote" data-note="${c.id}" rows="3" placeholder="Где брали мясо, сколько жарили, что поменять в следующий раз">${esc((store.get('notes', {}) || {})[c.id] || '')}</textarea></div>`;
   }
   function kbjuHTML(c) {
     const k = c.kbju, pk = k[1] * 4, fk = k[2] * 9, ck = k[3] * 4, tot = pk + fk + ck || 1, por = defW(c), eat = c.bone ? .78 : 1;
@@ -2827,6 +2914,7 @@ ${e.rating ? `<div class="jstars">${starRow(e.rating)}</div>` : ''}${e.note ? `<
       return cv;
     }
     async function open(o) {
+      if (window.SGX && SGX.storyOpen) return SGX.storyOpen(o);
       const box = modal.open(`<h2 class="mh2">${icon('share')}Карточка для сторис</h2><div class="story-wrap"><div class="story-load">Рисую…</div></div><div class="story-btns"><button class="cta rp" id="stShare">${icon('share')}Поделиться</button><button class="ghostbtn rp" id="stSave">Сохранить</button></div><p class="cred">В меню «Поделиться» выберите Instagram → «Истории» или «Сохранить изображение».</p>`, 'mstory');
       const cv = await draw(o);
       const blob = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', .9));
@@ -3016,7 +3104,8 @@ ${tipF ? `<path class="link" d="M${tipT[0]} ${tipT[1]} Q ${(tipT[0] + tipF[0]) /
     const box = modal.open(`<h2 class="mh2">${icon('cart')}Что купить</h2><p class="wsub">На ${guests.length} ${guests.length === 1 ? 'гостя' : 'гостей'} · мяса ≈ ${fmtW(tot)}</p>
 <h4 class="mh4">Мясо и база</h4><ul class="ing">${lines.map(x => `<li><label><input type="checkbox"><span>${esc(x)}</span></label></li>`).join('')}</ul>
 <h4 class="mh4">Для рецептов и соусов</h4><ul class="ing">${[...extra.values()].map(x => `<li><label><input type="checkbox"><span>${esc(x)}</span></label></li>`).join('')}</ul>
-<button class="cta rp" id="shopShare">${icon('share')}Отправить список</button>`, 'mform');
+<div class="story-btns"><button class="cta rp" id="shopMine">${icon('cart')}В мой список</button><button class="ghostbtn rp" id="shopShare">${icon('share')}Отправить</button></div>`, 'mform');
+    $('#shopMine', box).addEventListener('click', () => { if (window.SGX && SGX.addLines) { SGX.addLines(lines.concat([...extra.values()])); modal.close(); } });
     $('#shopShare', box).addEventListener('click', async () => {
       const text = 'Список покупок для стейков:\n' + lines.concat([...extra.values()]).map(x => '• ' + x).join('\n');
       try { if (navigator.share) await navigator.share({ title: 'Список покупок', text }); else { await navigator.clipboard.writeText(text); toast('Скопировано', 'Вставьте в мессенджер', '📋'); } } catch (e) { /* отмена */ }
@@ -3037,6 +3126,7 @@ ${tipF ? `<path class="link" d="M${tipT[0]} ${tipT[1]} Q ${(tipT[0] + tipF[0]) /
 <div class="cmr"><small>Снять</small><b>${v.pull} °C</b></div>
 <div class="cmr"><small>Жирность</small>${meter(c.fat)}</div>
 <div class="cmr"><small>Нежность</small>${meter(c.tender)}</div>
+<div class="cmr"><small>КБЖУ / 100 г</small><b>${c.kbju[0]} ккал · Б ${c.kbju[1]} · Ж ${c.kbju[2]}</b></div>
 <div class="cmr"><small>Класс</small><b>${c.cat === 'prem' ? 'Премиум' : 'Альтернатива'}</b></div>
 <div class="cmr"><small>Вес</small><b>${c.w[0]}–${c.w[1]} г</b></div>
 <div class="cmr"><small>Лучший способ</small><b>${esc(c.methods[0].name)}</b></div>
@@ -3100,6 +3190,7 @@ ${tipF ? `<path class="link" d="M${tipT[0]} ${tipT[1]} Q ${(tipT[0] + tipF[0]) /
 ${row('voice', 'voice', 'Голос в режиме готовки', 'Телефон читает шаги и командует «Переверните»', fx.isVoice())}
 ${row('sound', 'fire', 'Звук шипения и эффекты', 'Шипение мяса в таймере, щелчки рулетки', audio.isOn())}
 ${row('tilt', 'spark', 'Живые карточки', 'Карточки наклоняются вместе с телефоном', tilt.isOn())}
+${window.SGX && SGX.settingsRows ? SGX.settingsRows() : ''}
 <button class="setr rp" data-set="splash"><span class="sic">${icon('fire')}</span><span class="stx"><b>Показать заставку</b><small>Огонь при запуске приложения</small></span>${icon('next')}</button>`;
   }
   $('#sets').addEventListener('click', e => {
@@ -3126,11 +3217,463 @@ ${row('tilt', 'spark', 'Живые карточки', 'Карточки накл
   }
   splash(false);
 
+  window.SG2 = { modal, toast, confetti, audio, prog, db, story, journal, renderSettings };
+
   // ================= старт =================
   prog.renderRank(); prog.renderAch();
   if (curTab === 'me') journal.render();
   if (curTab === 'fun') setFun(store.get('fun', 'quiz'));
   renderSettings();
+})();
+</script>
+<script>(() => {
+  'use strict';
+  const SG = window.SG, S2 = window.SG2; if (!SG || !S2) return;
+  const { D, byId, fx, bus, store, buzz, esc, icon, nf, pic, vals, best, bestLvl, $, $$, reduce } = SG;
+  const { modal, toast, confetti, audio, prog, db } = S2;
+  const SGX = window.SGX = window.SGX || {};
+  const fmtW = w => w >= 1000 ? (w / 1000).toFixed(2).replace(/\.?0+$/, '').replace('.', ',') + ' кг' : Math.round(w) + ' г';
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const shareOrSave = async (files, title, text) => {
+    try { if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files, title, text }); return true; } } catch (e) { if (e && e.name === 'AbortError') return false; }
+    files.forEach(f => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); });
+    return true;
+  };
+  const copyText = async t => { try { await navigator.clipboard.writeText(t); toast('Скопировано', 'Вставьте в Instagram или мессенджер', '📋'); } catch (e) { toast('Не удалось скопировать', 'Выделите текст и скопируйте вручную', '📋'); } };
+
+  // ======================= СПИСОК ПОКУПОК =======================
+  const DEPS = [
+    ['meat', 'Мясо', '🥩', /(стейк|рибай|филе|шатобриан|томагавк|стриплойн|тибон|портерхаус|пиканья|сирлоин|трай-тип|флэт|денвер|чак-ролл|петитенер|шорт-риб|мачете|онглет|флэнк|бавет|каубой|вырезк)/i],
+    ['tools', 'Для мангала', '🔥', /(угл|розжиг|щипц|термометр|фольг|перчат|щётк|щетк|спичк|зажигал|доск|полотенц|шампур|щеп|решётк)/i],
+    ['dairy', 'Молочное и яйца', '🧈', /(сливочн|сливк|сметан|крем-фреш|сыр|горгонзол|дор блю|желтк|яйц)/i],
+    ['veg', 'Овощи, зелень, фрукты', '🥬', /(лук|шалот|чеснок|петрушк|кинз|укроп|помидор|черри|огур|лайм|лимон|апельсин|болгарск|руккол|гриб|шампиньон|белых|авокадо|тимьян|розмарин|эстрагон|базилик|мят|халапеньо|чили|груш|киви|картоф|салат|зелен|шнитт|имбир|брокколи)/i],
+    ['pantry', 'Бакалея и соусы', '🫙', /(соев|уксус|вин(о|а)|коньяк|бульон|мёд|сахар|мисо|кунжут|оливков|без запаха|масл|горчиц|хрен|каперс|анчоус|рыбн|тортиль|хлеб|чиабатт|багет|рис\b|арахис|кимчи|мука|паст)/i],
+    ['spice', 'Соль и специи', '🧂', /(соль|перец|паприк|кумин|орегано|кофе|чесночн|специ|хлопья)/i],
+  ];
+  const depOf = t => (DEPS.find(d => d[3].test(t)) || ['other'])[0];
+  const DEPN = Object.fromEntries(DEPS.map(d => [d[0], [d[1], d[2]]]).concat([['other', ['Другое', '🛒']]]));
+  const GRILL = ['Угли — 1,5–2 кг на час жарки', 'Розжиг: стартер-труба или кубики', 'Спички или зажигалка', 'Щипцы длинные', 'Термометр TempSpike (зарядить!)', 'Фольга для отдыха мяса', 'Разделочная доска и острый нож', 'Крупная соль и перец', 'Термостойкие перчатки', 'Щётка для решётки', 'Бумажные полотенца'];
+  let list = store.get('shop', []);
+  const save = () => { store.set('shop', list); renderShop(); };
+  function addLines(lines, src) {
+    let n = 0; const have = new Set(list.map(x => x.t.toLowerCase()));
+    lines.forEach(t => { t = String(t).trim(); if (!t || have.has(t.toLowerCase())) return; list.push({ id: uid(), t, dep: depOf(t), done: false, src: src || '' }); have.add(t.toLowerCase()); n++; });
+    save(); toast(n ? `Добавлено в список: ${n}` : 'Уже в списке', n ? 'Список покупок во вкладке «Мои»' : 'Эти продукты уже есть', '🛒', { btn: n ? 'Открыть' : null, onBtn: () => { SG.setTab('me'); setTimeout(() => $('#shopBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 350); } });
+    buzz(10); return n;
+  }
+  SGX.addLines = addLines;
+  const scaleLead = (t, k) => k === 1 ? t : t.replace(/^(\d+(?:[,.]\d+)?)(?:\s*[–-]\s*(\d+(?:[,.]\d+)?))?/, (m, a, b) => {
+    const f = x => { const v = +x.replace(',', '.') * k; return nf(Math.round(v * 10) / 10); };
+    return b ? `${f(a)}–${f(b)}` : f(a);
+  });
+  function recipeLines(c, serv) {
+    const k = serv / 2, per = c.bone ? 400 : 250;
+    return [`${c.name} — ${serv} порц., ≈ ${fmtW(serv * per)}`].concat(c.recipe.ing.slice(1).map(x => scaleLead(x, k)), c.recipe.sauce.ing.map(x => scaleLead(x, k)));
+  }
+  function addRecipe(id) {
+    const c = byId[id]; let serv = 2;
+    const box = modal.open(`<h2 class="mh2">${icon('cart')}В список покупок</h2><p class="wsub">${esc(c.recipe.title)}</p>
+<div class="servs"><span>Порций</span><div class="g-th"><button data-sv="-1" aria-label="Меньше">−</button><b id="svN">2</b><button data-sv="1" aria-label="Больше">+</button></div></div>
+<ul class="ing" id="svList"></ul><button class="cta rp" id="svAdd">${icon('plus')}Добавить в список</button>`, 'mform');
+    const draw = () => { $('#svN', box).textContent = serv; $('#svList', box).innerHTML = recipeLines(c, serv).map(x => `<li><label><input type="checkbox" checked><span>${esc(x)}</span></label></li>`).join(''); };
+    box.addEventListener('click', e => { const b = e.target.closest('[data-sv]'); if (b) { serv = Math.min(12, Math.max(1, serv + +b.dataset.sv)); buzz(5); draw(); } });
+    $('#svAdd', box).addEventListener('click', () => { const pick = $$('#svList li', box).filter(li => $('input', li).checked).map(li => $('span', li).textContent); addLines(pick, c.name); modal.close(); });
+    draw();
+  }
+  let calc = store.get('meatCalc', { g: 4, a: 300, cut: 'ribeye' });
+  function renderShop() {
+    const box = $('#shopBox'); if (!box) return;
+    const left = list.filter(x => !x.done).length;
+    const groups = {}; list.forEach(x => { (groups[x.dep] = groups[x.dep] || []).push(x); });
+    const order = DEPS.map(d => d[0]).concat(['other']).filter(k => groups[k]);
+    const c = byId[calc.cut] || byId.ribeye, bone = c.bone ? 1.35 : 1, total = calc.g * calc.a * bone, pcs = Math.max(1, Math.ceil(total / SG.defW(c)));
+    box.innerHTML = `<div class="jhead"><h2>Список покупок</h2><span class="achn">${list.length ? `${left} из ${list.length}` : ''}</span></div>
+<details class="calc"${list.length ? '' : ' open'}><summary>${icon('steak')}<span><b>Сколько мяса брать</b><small>калькулятор на компанию</small></span><i class="fxp"></i></summary>
+<div class="calc-in"><div class="crow"><span>Гостей</span><div class="g-th"><button data-cg="-1">−</button><b>${calc.g}</b><button data-cg="1">+</button></div></div>
+<div class="crow"><span>Аппетит</span><div class="seg3">${[[200, 'Лёгкий'], [300, 'Обычный'], [400, 'Голодные']].map(([v, t]) => `<button data-ca="${v}" class="${calc.a === v ? 'on' : ''}">${t}<small>${v} г</small></button>`).join('')}</div></div>
+<label class="field"><span>Стейк</span><select id="calcCut">${D.cuts.map(x => `<option value="${x.id}"${x.id === c.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+<div class="cres"><b>≈ ${fmtW(Math.round(total / 50) * 50)}</b><span>${pcs} ${pcs === 1 ? 'кусок' : pcs < 5 ? 'куска' : 'кусков'} по ~${fmtW(SG.defW(c))}${c.bone ? ' · с костью +35%' : ''} · ≈ ${Math.round(total * (c.bone ? .78 : 1) * c.kbju[0] / 100)} ккал</span></div>
+<button class="zc-go rp" data-cadd>${icon('plus')}Добавить мясо в список</button></div></details>
+<div class="shop-add"><input id="shopIn" type="text" placeholder="Добавить продукт…" enterkeyhint="done" autocomplete="off"><button class="rp" id="shopPlus" aria-label="Добавить">${icon('plus')}</button></div>
+${list.length ? order.map(k => `<div class="sgrp"><div class="sgh"><span>${DEPN[k][1]}</span>${DEPN[k][0]}<em>${groups[k].filter(x => !x.done).length}</em></div><ul class="ing">${groups[k].map(x => `<li class="${x.done ? 'done' : ''}"><label><input type="checkbox" data-sid="${x.id}"${x.done ? ' checked' : ''}><span>${esc(x.t)}</span></label><button class="sdel" data-sdel="${x.id}" aria-label="Удалить">${icon('close')}</button></li>`).join('')}</ul></div>`).join('')
+        : '<div class="jempty"><span>🛒</span><p>Пусто. Добавляйте продукты из рецептов («Рецепт» → «В список покупок»), из вечеринки или вручную.</p></div>'}
+<div class="shop-acts"><button class="rp" data-sgrill>${icon('fire2')}Чек-лист мангала</button><button class="rp" data-sshare${list.length ? '' : ' disabled'}>${icon('share')}Отправить</button><button class="rp ghost" data-sclean${list.some(x => x.done) ? '' : ' disabled'}>Убрать купленное</button><button class="rp ghost" data-sclear${list.length ? '' : ' disabled'}>Очистить</button></div>`;
+  }
+  document.addEventListener('click', async e => {
+    const box = $('#shopBox'); if (!box || !box.contains(e.target)) return;
+    const t = e.target;
+    const del = t.closest('[data-sdel]'); if (del) { list = list.filter(x => x.id !== del.dataset.sdel); save(); return; }
+    const cg = t.closest('[data-cg]'); if (cg) { calc.g = Math.min(30, Math.max(1, calc.g + +cg.dataset.cg)); store.set('meatCalc', calc); buzz(5); renderShop(); $('#shopBox .calc').open = true; return; }
+    const ca = t.closest('[data-ca]'); if (ca) { calc.a = +ca.dataset.ca; store.set('meatCalc', calc); buzz(5); renderShop(); $('#shopBox .calc').open = true; return; }
+    if (t.closest('[data-cadd]')) { const c = byId[calc.cut], total = calc.g * calc.a * (c.bone ? 1.35 : 1), pcs = Math.max(1, Math.ceil(total / SG.defW(c))); addLines([`${c.name} — ${pcs} шт., ≈ ${fmtW(Math.round(total / 50) * 50)} (на ${calc.g} чел.)`], 'калькулятор'); return; }
+    if (t.closest('#shopPlus')) { const i = $('#shopIn'); if (i.value.trim()) { addLines([i.value.trim()], 'вручную'); } return; }
+    if (t.closest('[data-sgrill]')) { addLines(GRILL, 'мангал'); return; }
+    if (t.closest('[data-sclean]')) { list = list.filter(x => !x.done); save(); return; }
+    if (t.closest('[data-sclear]')) { if (confirm('Очистить весь список покупок?')) { list = []; save(); } return; }
+    if (t.closest('[data-sshare]')) {
+      const groups = {}; list.filter(x => !x.done).forEach(x => { (groups[x.dep] = groups[x.dep] || []).push(x.t); });
+      const text = '🛒 Список покупок (Стейк-гид)\n' + Object.entries(groups).map(([k, v]) => `\n${DEPN[k][1]} ${DEPN[k][0]}\n` + v.map(x => '☐ ' + x).join('\n')).join('\n');
+      try { if (navigator.share) await navigator.share({ title: 'Список покупок', text }); else copyText(text); } catch (er) { /* отмена */ }
+    }
+  });
+  document.addEventListener('change', e => {
+    const cb = e.target.closest('#shopBox [data-sid]'); if (cb) { const it = list.find(x => x.id === cb.dataset.sid); if (it) { it.done = cb.checked; if (cb.checked) { audio.tick(1500); buzz(6); } save(); } return; }
+    const cc = e.target.closest('#calcCut'); if (cc) { calc.cut = cc.value; store.set('meatCalc', calc); renderShop(); $('#shopBox .calc').open = true; }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'shopIn' && e.target.value.trim()) addLines([e.target.value.trim()], 'вручную'); });
+
+  // ======================= ЗАМЕТКИ К РЕЦЕПТАМ =======================
+  let noteT = 0;
+  document.addEventListener('input', e => {
+    const ta = e.target.closest('[data-note]'); if (!ta) return;
+    clearTimeout(noteT); noteT = setTimeout(() => { const n = store.get('notes', {}) || {}; n[ta.dataset.note] = ta.value; store.set('notes', n); }, 400);
+  });
+
+  // ======================= ХОЛСТ: ОБЩИЕ ИНСТРУМЕНТЫ =======================
+  const PF = '"Playfair Display", Georgia, serif', MR = 'Manrope, system-ui, sans-serif';
+  const fontsReady = () => Promise.all([document.fonts.load(`900 120px ${PF}`), document.fonts.load(`italic 700 60px ${PF}`), document.fonts.load(`700 40px ${MR}`), document.fonts.load(`800 40px ${MR}`)]).catch(() => {});
+  const photoURL = id => {
+    if (!byId[id] || !byId[id].photo) return null;
+    if (!D.single) return `photos/${id}.jpg`;
+    const t = document.createElement('span'); t.className = 'bgimg p-' + id; t.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0'; document.body.appendChild(t);
+    const bg = getComputedStyle(t).backgroundImage; t.remove(); const m = bg.match(/url\("?(.*?)"?\)$/); return m ? m[1] : null;
+  };
+  const loadImg = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+  const cover = (x, im, X, Y, W, H) => { const k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k; x.save(); x.beginPath(); x.rect(X, Y, W, H); x.clip(); x.drawImage(im, X + (W - w) / 2, Y + (H - h) / 2, w, h); x.restore(); };
+  const rr = (x, X, Y, W, H, R) => { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); };
+  const coverR = (x, im, X, Y, W, H, R) => { x.save(); rr(x, X, Y, W, H, R); x.clip(); cover(x, im, X, Y, W, H); x.restore(); };
+  const fit = (x, text, maxW, size, weight, fam) => { let s = size; do { x.font = `${weight} ${s}px ${fam}`; s -= 4; } while (x.measureText(text).width > maxW && s > 30); };
+  const wrap = (x, text, maxW, lines) => { const w = String(text).split(/\s+/), out = []; let cur = ''; for (const word of w) { const t = cur ? cur + ' ' + word : word; if (x.measureText(t).width > maxW && cur) { out.push(cur); cur = word; } else cur = t; } if (cur) out.push(cur); if (out.length > lines) { out.length = lines; out[lines - 1] = out[lines - 1].replace(/[\s,.;:—-]*\S*$/, '') + '…'; } return out; };
+  const grad = (x, x0, x1) => { const g = x.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#ffb347'); g.addColorStop(.55, '#ff7a33'); g.addColorStop(1, '#ff4d2e'); return g; };
+  const dateStr = ts => new Date(ts || Date.now()).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+  const CA = [[40, '#5c1028'], [48, '#7d1630'], [51.5, '#b01f35'], [55.5, '#d23f50'], [60, '#df7a7e'], [65, '#c19a8c'], [70, '#8f6e5d'], [76, '#76594b']];
+  const BA = [[40, .03], [48, .05], [51.5, .1], [55.5, .17], [60, .25], [65, .35], [70, .47], [76, .5]];
+  const seg = (a, t) => { for (let i = 1; i < a.length; i++) if (t <= a[i][0]) return [a[i - 1], a[i], (t - a[i - 1][0]) / (a[i][0] - a[i - 1][0])]; const z = a[a.length - 1]; return [z, z, 0]; };
+  const hex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+  const colAt = t => { const [a, b, k] = seg(CA, t), A = hex(a[1]), B = hex(b[1]); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',')})`; };
+  const bandAt = t => { const [a, b, k] = seg(BA, t); return a[1] + (b[1] - a[1]) * k; };
+  function drawSlice(x, X, Y, W, H, t) {
+    const topH = H * .3, faceY = Y + topH * .78, faceH = H - topH * .78;
+    x.save();
+    x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); x.ellipse(X + W / 2, Y + H + 10, W * .48, 14, 0, 0, 6.283); x.fill();
+    let g = x.createLinearGradient(0, Y, 0, Y + topH); g.addColorStop(0, '#a65d33'); g.addColorStop(1, '#5a2a14');
+    x.beginPath(); x.moveTo(X, faceY + 10); x.quadraticCurveTo(X, Y, X + W * .16, Y); x.lineTo(X + W * .84, Y); x.quadraticCurveTo(X + W, Y, X + W, faceY + 10); x.closePath(); x.fillStyle = g; x.fill();
+    x.save(); x.clip(); x.strokeStyle = 'rgba(42,16,6,.75)'; x.lineWidth = W * .022; for (let i = 0; i < 8; i++) { const gx = X + W * (.08 + i * .13); x.beginPath(); x.moveTo(gx - W * .08, faceY + 10); x.lineTo(gx + W * .05, Y); x.stroke(); } x.restore();
+    const b = bandAt(t), c = colAt(t);
+    g = x.createLinearGradient(0, faceY, 0, faceY + faceH);
+    [[0, '#341709'], [.08, '#6c3820'], [.08 + b * .55, '#9a7563'], [Math.min(.5, .08 + b), c], [Math.max(.5, .92 - b), c], [.92 - b * .55, '#9a7563'], [.92, '#6c3820'], [1, '#341709']].forEach(([o, cc]) => g.addColorStop(Math.max(0, Math.min(1, o)), cc));
+    rr(x, X, faceY, W, faceH, W * .05); x.fillStyle = g; x.fill();
+    g = x.createLinearGradient(X, 0, X + W, 0); g.addColorStop(0, 'rgba(46,20,7,.95)'); g.addColorStop(.05, 'rgba(108,56,32,.5)'); g.addColorStop(.06, 'rgba(0,0,0,0)'); g.addColorStop(.94, 'rgba(0,0,0,0)'); g.addColorStop(.95, 'rgba(108,56,32,.5)'); g.addColorStop(1, 'rgba(46,20,7,.95)');
+    rr(x, X, faceY, W, faceH, W * .05); x.fillStyle = g; x.fill();
+    x.strokeStyle = 'rgba(251,233,218,.25)'; x.lineWidth = 3; x.lineCap = 'round';
+    [[.18, .45, .1], [.5, .7, .08], [.68, .35, .09], [.32, .78, .07]].forEach(([fx2, fy, fw]) => { x.beginPath(); x.moveTo(X + W * fx2, faceY + faceH * fy); x.quadraticCurveTo(X + W * (fx2 + fw / 2), faceY + faceH * (fy - .06), X + W * (fx2 + fw), faceY + faceH * fy); x.stroke(); });
+    if (t < 58) { x.fillStyle = 'rgba(255,255,255,.14)'; x.beginPath(); x.ellipse(X + W * .42, faceY + faceH * .3, W * .16, faceH * .05, 0, 0, 6.283); x.fill(); }
+    x.restore();
+  }
+  function drawScale(x, X, Y, W, lo, hi, pull) {
+    const MIN = 44, MAX = 72, px = tt => X + (Math.min(Math.max(tt, MIN), MAX) - MIN) / (MAX - MIN) * W, H = 26;
+    const edges = [44, 49.5, 53.5, 57.5, 62.5, 67.5, 72];
+    x.save(); rr(x, X, Y, W, H, H / 2); x.clip();
+    D.lv.forEach((L, i) => { x.fillStyle = L.c; x.fillRect(px(edges[i]), Y, px(edges[i + 1]) - px(edges[i]) + 1, H); });
+    x.restore();
+    x.strokeStyle = '#fff'; x.lineWidth = 6; rr(x, px(lo), Y - 12, px(hi) - px(lo), H + 24, 14); x.stroke();
+    if (pull) { x.fillStyle = '#ff7a33'; x.beginPath(); x.moveTo(px(pull) - 16, Y - 40); x.lineTo(px(pull) + 16, Y - 40); x.lineTo(px(pull), Y - 16); x.closePath(); x.fill(); }
+    x.fillStyle = 'rgba(255,255,255,.5)'; x.font = `700 26px ${MR}`; x.textAlign = 'center';
+    [45, 50, 55, 60, 65, 70].forEach(tt => x.fillText(tt + '°', px(tt), Y + H + 44));
+  }
+  const toFile = (cv, name, type) => new Promise(ok => cv.toBlob(b => ok(new File([b], name, { type: type || 'image/jpeg' })), type || 'image/jpeg', .92));
+
+  // ======================= СТОРИС: 5 СТИЛЕЙ =======================
+  const STY = [['classic', 'Классика'], ['menu', 'Меню'], ['minimal', 'Минимал'], ['before', 'До / после'], ['slice', 'Срез']];
+  async function drawStory(o, style) {
+    if (style === 'classic') return S2.story.draw(o);
+    await fontsReady();
+    const c = byId[o.cut], li = o.lvl != null ? o.lvl : bestLvl(c), L = D.lv[li], v = vals(c, o.lvl != null ? o.lvl : null), W = 1080, H = 1920;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'); x.textAlign = 'center';
+    const gp = photoURL(c.id), own = o.photo, src = own || gp;
+    const img = src ? await loadImg(src).catch(() => null) : null;
+    if (style === 'menu') {
+      x.fillStyle = '#f2e7d3'; x.fillRect(0, 0, W, H);
+      for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(120,80,40,${Math.random() * .05})`; x.fillRect(Math.random() * W, Math.random() * H, 2, 2); }
+      x.strokeStyle = '#8a5a3c'; x.lineWidth = 3; x.strokeRect(40, 40, W - 80, H - 80); x.lineWidth = 1.5; x.strokeRect(56, 56, W - 112, H - 112);
+      x.fillStyle = '#7a4a2c'; x.font = `800 30px ${MR}`; x.fillText('С Т Е Й К  ·  Г И Д', W / 2, 130);
+      x.font = `italic 600 44px ${PF}`; x.fillText('меню дня', W / 2, 190);
+      if (img) { x.save(); x.shadowColor = 'rgba(60,30,10,.35)'; x.shadowBlur = 30; x.shadowOffsetY = 12; rr(x, 100, 240, W - 200, 760, 22); x.fillStyle = '#fff'; x.fill(); x.restore(); coverR(x, img, 112, 252, W - 224, 736, 16); }
+      x.fillStyle = '#3a1d10'; fit(x, c.name, W - 180, 128, 'italic 900', PF); x.fillText(c.name, W / 2, 1140);
+      x.font = `700 30px ${MR}`; x.fillStyle = '#8a5a3c'; x.fillText(c.en.split(' · ')[0].toUpperCase().split('').join(' '), W / 2, 1196);
+      const row = (l, r, y) => {
+        x.font = `700 42px ${MR}`; const lw = x.measureText(l).width, rw = x.measureText(r).width;
+        x.fillStyle = '#4a2a18'; x.textAlign = 'left'; x.fillText(l, 130, y); x.textAlign = 'right'; x.fillText(r, W - 130, y);
+        x.fillStyle = '#b08a6c'; for (let dx = 130 + lw + 20; dx < W - 130 - rw - 20; dx += 18) x.fillRect(dx, y - 10, 5, 5);
+        x.textAlign = 'center';
+      };
+      row(L.en, `${v.txt} °C`, 1300); row('Снять с огня', `${v.pull} °C`, 1370); row('Отдых', c.rest, 1440);
+      x.font = `italic 600 40px ${PF}`; x.fillStyle = '#5a3520'; wrap(x, c.recipe.title, W - 220, 2).forEach((ln, k) => x.fillText(ln, W / 2, 1540 + k * 52));
+      let y = 1680; if (o.rating) { x.font = `56px ${MR}`; x.fillStyle = '#c48a1c'; x.fillText('★★★★★'.slice(0, o.rating) + '☆☆☆☆☆'.slice(o.rating), W / 2, y); y += 70; }
+      if (o.note) { x.font = `italic 600 36px ${PF}`; x.fillStyle = '#5a3520'; wrap(x, '«' + o.note + '»', W - 240, 2).forEach((ln, k) => x.fillText(ln, W / 2, y + k * 46)); }
+      x.font = `700 26px ${MR}`; x.fillStyle = '#8a5a3c'; x.fillText(dateStr(o.ts), W / 2, H - 100);
+    } else if (style === 'minimal') {
+      x.fillStyle = '#0c0a09'; x.fillRect(0, 0, W, H);
+      if (img) cover(x, img, 0, 0, W, H);
+      let g = x.createLinearGradient(0, H * .55, 0, H); g.addColorStop(0, 'rgba(10,8,7,0)'); g.addColorStop(1, 'rgba(10,8,7,.92)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      g = x.createLinearGradient(0, 0, 0, 260); g.addColorStop(0, 'rgba(10,8,7,.6)'); g.addColorStop(1, 'rgba(10,8,7,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 260);
+      x.textAlign = 'left'; x.fillStyle = 'rgba(255,255,255,.85)'; x.font = `800 28px ${MR}`; x.fillText('СТЕЙК·ГИД', 80, 110);
+      x.textAlign = 'right'; x.fillText(dateStr(o.ts), W - 80, 110); x.textAlign = 'left';
+      x.fillStyle = '#fff'; fit(x, c.name, W - 160, 140, '900', PF); x.fillText(c.name, 80, H - 300);
+      x.fillStyle = L.c; x.beginPath(); x.arc(96, H - 222, 14, 0, 6.283); x.fill();
+      x.fillStyle = '#f3e6d8'; x.font = `700 44px ${MR}`; x.fillText(`${L.en} · ${v.txt} °C`, 126, H - 206);
+      if (o.rating) { x.fillStyle = '#f2c14e'; x.font = `48px ${MR}`; x.fillText('★'.repeat(o.rating), 80, H - 130); }
+    } else if (style === 'before') {
+      x.fillStyle = '#0c0a09'; x.fillRect(0, 0, W, H);
+      const gImg = gp ? await loadImg(gp).catch(() => null) : null, oImg = own ? await loadImg(own).catch(() => null) : null;
+      if (gImg) cover(x, gImg, 0, 0, W, 900); if (oImg) cover(x, oImg, 0, 1020, W, 900);
+      const chip = (t, y) => { x.font = `800 30px ${MR}`; const w = x.measureText(t).width + 50; rr(x, 50, y, w, 64, 32); x.fillStyle = 'rgba(10,8,7,.7)'; x.fill(); x.fillStyle = '#ffd2b3'; x.textAlign = 'left'; x.fillText(t, 75, y + 43); x.textAlign = 'center'; };
+      chip('ОТРУБ', 60); chip('МОЙ СТЕЙК', 1060);
+      const g = x.createLinearGradient(0, 860, 0, 1060); g.addColorStop(0, 'rgba(12,10,9,0)'); g.addColorStop(.25, '#120d0a'); g.addColorStop(.75, '#120d0a'); g.addColorStop(1, 'rgba(12,10,9,0)'); x.fillStyle = g; x.fillRect(0, 860, W, 200);
+      x.fillStyle = '#fff6ec'; fit(x, c.name, W - 160, 96, '900', PF); x.fillText(c.name, W / 2, 965);
+      x.font = `700 36px ${MR}`; x.fillStyle = grad(x, 300, 780); x.fillText(`${L.en} · ${v.txt} °C`, W / 2, 1018);
+    } else if (style === 'slice') {
+      x.fillStyle = '#0c0a09'; x.fillRect(0, 0, W, H);
+      let g = x.createRadialGradient(W / 2, 760, 50, W / 2, 760, 900); g.addColorStop(0, 'rgba(255,110,40,.3)'); g.addColorStop(1, 'rgba(255,110,40,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#ffcfae'; x.font = `800 32px ${MR}`; x.fillText('М О Я   П Р О Ж А Р К А', W / 2, 210);
+      drawSlice(x, 110, 380, W - 220, 560, L.t);
+      x.fillStyle = L.c; x.font = `900 120px ${PF}`; x.fillText(L.en, W / 2, 1190);
+      x.fillStyle = '#d9cabb'; x.font = `italic 600 46px ${PF}`; x.fillText(L.ru, W / 2, 1260);
+      x.fillStyle = grad(x, 300, 780); x.font = `900 110px ${PF}`; x.fillText(`${v.txt} °C`, W / 2, 1420);
+      drawScale(x, 120, 1500, W - 240, v.lo, Math.min(v.hi, 72), v.pull);
+      x.fillStyle = '#fff6ec'; fit(x, c.name, W - 200, 72, '800', PF); x.fillText(c.name, W / 2, 1700);
+      x.font = `700 28px ${MR}`; x.fillStyle = 'rgba(255,207,174,.7)'; x.fillText('🔥 стейк·гид · ' + dateStr(o.ts), W / 2, 1840);
+    }
+    return cv;
+  }
+  function caption(o, k) {
+    const c = byId[o.cut], li = o.lvl != null ? o.lvl : bestLvl(c), L = D.lv[li], v = vals(c, o.lvl != null ? o.lvl : null);
+    const hooks = [
+      `${c.name} ${L.en.toLowerCase()} — ${v.txt} °C внутри и ни градусом больше 🔥`,
+      `Секрет идеального стейка — не специи, а температура: ${v.txt} °C 🥩`,
+      `${c.name}, который тает во рту. Делюсь, как попасть в ${L.en.toLowerCase()} 👇`,
+      `Сохраняйте: ${c.name.toLowerCase()} — снимать с огня при ${v.pull} °C 📌`,
+    ];
+    const tag = s => '#' + s.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '');
+    const meth = c.methods[0].name;
+    const tags = ['стейк', 'стейки', 'мясо', 'гриль', 'барбекю', 'стейкхаус', 'прожарка', c.name, c.en.split(' · ')[0], L.en, 'steak', 'grill', 'meatlover', /су-вид/i.test(meth) ? 'сувид' : /обратн/i.test(meth) ? 'обратнаяобжарка' : /угл|гриль/i.test(meth) ? 'мангал' : 'чугун', 'готовимдома'].map(tag);
+    const lines = [hooks[k % hooks.length], '', `▫️ Прожарка: ${L.en} (${L.ru})`, `▫️ Снимаю с огня при ${v.pull} °C, отдых ${c.rest}`, `▫️ Способ: ${meth.toLowerCase()}`];
+    if (o.rating) lines.push(`▫️ Оценка: ${'★'.repeat(o.rating)}${'☆'.repeat(5 - o.rating)}`);
+    if (o.note) lines.push('', `«${o.note}»`);
+    lines.push('', 'Сохраните, чтобы не забыть температуры 📌', '', [...new Set(tags)].join(' '));
+    return lines.join('\n');
+  }
+  async function storyOpen(o) {
+    o = Object.assign({ ts: Date.now() }, o);
+    if (!o.photo && igPhoto && igPhotoCut === o.cut) o.photo = igPhoto;
+    let style = store.get('storyStyle', 'classic'), capK = 0;
+    if (style === 'before' && !o.photo) style = 'classic';
+    const box = modal.open(`<h2 class="mh2">${icon('share')}Сторис</h2>
+<div class="stys">${STY.filter(s => s[0] !== 'before' || o.photo).map(([k, t]) => `<button data-sty="${k}" class="${k === style ? 'on' : ''}">${t}</button>`).join('')}</div>
+<div class="story-wrap"><div class="story-load">Рисую…</div></div>
+<div class="story-btns"><button class="cta rp" id="stShare">${icon('share')}Поделиться</button><button class="ghostbtn rp" id="stSave">Сохранить</button></div>
+<div class="capbox"><div class="caph"><b>Подпись к посту</b><button class="rp" id="capMore">Другой вариант</button></div><textarea id="capTx" rows="9"></textarea><button class="ghostbtn rp" id="capCopy">${icon('book')}Скопировать подпись</button></div>`, 'mstory');
+    let file = null, url = null;
+    async function draw() {
+      $('.story-wrap', box).innerHTML = '<div class="story-load">Рисую…</div>';
+      const cv = await drawStory(o, style); file = await toFile(cv, `steak-${o.cut}-${style}.jpg`);
+      if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(file);
+      $('.story-wrap', box).innerHTML = `<img class="story-img" src="${url}" alt="Сторис">`;
+    }
+    const setCap = () => { $('#capTx', box).value = caption(o, capK); };
+    box.addEventListener('click', async e => {
+      const s = e.target.closest('[data-sty]'); if (s) { style = s.dataset.sty; store.set('storyStyle', style); $$('[data-sty]', box).forEach(b => b.classList.toggle('on', b === s)); buzz(6); draw(); return; }
+      if (e.target.closest('#stShare') && file) { await shareOrSave([file], 'Мой стейк', $('#capTx', box).value); return; }
+      if (e.target.closest('#stSave') && file) { const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); return; }
+      if (e.target.closest('#capMore')) { capK++; setCap(); buzz(5); return; }
+      if (e.target.closest('#capCopy')) copyText($('#capTx', box).value);
+    });
+    setCap(); await draw(); prog.award('story');
+  }
+  SGX.storyOpen = storyOpen;
+
+  // ======================= КАРУСЕЛЬ 1080×1350 =======================
+  async function drawCarousel(o) {
+    await fontsReady();
+    const c = byId[o.cut], li = o.lvl != null ? o.lvl : bestLvl(c), L = D.lv[li], v = vals(c, o.lvl != null ? o.lvl : null), W = 1080, H = 1350;
+    const src = o.photo || photoURL(c.id), img = src ? await loadImg(src).catch(() => null) : null;
+    const mk = () => { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'); x.textAlign = 'center'; return [cv, x]; };
+    const bg = x => { x.fillStyle = '#0f0b09'; x.fillRect(0, 0, W, H); const g = x.createRadialGradient(W * .8, -100, 50, W * .8, -100, 1100); g.addColorStop(0, 'rgba(255,110,40,.28)'); g.addColorStop(1, 'rgba(255,110,40,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+    const foot = (x, n) => { x.fillStyle = 'rgba(255,207,174,.6)'; x.font = `800 26px ${MR}`; x.textAlign = 'left'; x.fillText('СТЕЙК·ГИД', 70, H - 60); x.textAlign = 'right'; x.fillText(`${n}/4`, W - 70, H - 60); x.textAlign = 'center'; };
+    const head = (x, k, t) => { x.textAlign = 'left'; x.fillStyle = '#ff7a33'; x.font = `800 30px ${MR}`; x.fillText(k, 80, 150); x.fillStyle = '#fff6ec'; x.font = `900 78px ${PF}`; x.fillText(t, 80, 240); x.textAlign = 'center'; };
+    const out = [];
+    { const [cv, x] = mk(); x.fillStyle = '#0c0a09'; x.fillRect(0, 0, W, H); if (img) cover(x, img, 0, 0, W, H);
+      const g = x.createLinearGradient(0, H * .45, 0, H); g.addColorStop(0, 'rgba(10,8,7,0)'); g.addColorStop(1, 'rgba(10,8,7,.95)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#ffcfae'; x.font = `800 34px ${MR}`; x.fillText('КАК ПРИГОТОВИТЬ ИДЕАЛЬНЫЙ', W / 2, H - 330);
+      x.fillStyle = '#fff'; fit(x, c.name, W - 140, 150, '900', PF); x.fillText(c.name, W / 2, H - 190);
+      x.fillStyle = grad(x, 300, 780); x.font = `800 40px ${MR}`; x.fillText(`${v.txt} °C · листайте →`, W / 2, H - 110); out.push(cv); }
+    { const [cv, x] = mk(); bg(x); head(x, 'ПРОЖАРКА', 'Какая и почему');
+      best(c).forEach((l, k) => { const y = 340 + k * 70; x.fillStyle = D.lv[l].c; x.beginPath(); x.arc(100, y - 14, 16, 0, 6.283); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'left'; x.font = `800 44px ${MR}`; x.fillText(`${D.lv[l].en} — ${D.lv[l].ru}`, 135, y); x.textAlign = 'center'; });
+      x.fillStyle = grad(x, 300, 780); x.font = `900 150px ${PF}`; x.fillText(`${v.txt} °C`, W / 2, 640);
+      x.fillStyle = '#ffd2b3'; x.font = `700 42px ${MR}`; x.fillText(`снимать с огня при ${v.pull} °C`, W / 2, 710);
+      drawScale(x, 100, 800, W - 200, v.lo, Math.min(v.hi, 72), v.pull);
+      x.fillStyle = '#e8ddd1'; x.font = `600 36px ${MR}`; wrap(x, c.why, W - 180, 5).forEach((ln, k) => x.fillText(ln, W / 2, 960 + k * 50)); foot(x, 2); out.push(cv); }
+    { const [cv, x] = mk(); bg(x); head(x, 'РЕЦЕПТ', ''); x.textAlign = 'left'; x.fillStyle = '#fff6ec'; x.font = `900 60px ${PF}`; wrap(x, c.recipe.title, W - 160, 2).forEach((ln, k) => x.fillText(ln, 80, 240 + k * 70));
+      let y = 420; x.fillStyle = '#ff7a33'; x.font = `800 30px ${MR}`; x.fillText('ИНГРЕДИЕНТЫ', 80, y); y += 54;
+      x.font = `600 34px ${MR}`; x.fillStyle = '#eadfd2'; c.recipe.ing.slice(0, 6).forEach(t => { wrap(x, '• ' + t, W - 160, 1).forEach(ln => { x.fillText(ln, 80, y); y += 48; }); });
+      y += 26; x.fillStyle = '#ff7a33'; x.font = `800 30px ${MR}`; x.fillText('КАК ГОТОВИТЬ', 80, y); y += 54;
+      x.font = `600 32px ${MR}`; x.fillStyle = '#eadfd2'; c.recipe.steps.slice(0, 4).forEach((t, k) => { wrap(x, `${k + 1}. ${t}`, W - 160, 2).forEach(ln => { if (y < H - 120) x.fillText(ln, 80, y); y += 44; }); y += 8; });
+      x.textAlign = 'center'; foot(x, 3); out.push(cv); }
+    { const [cv, x] = mk(); bg(x); head(x, 'СОВЕТ', 'Важно знать');
+      x.textAlign = 'left'; x.fillStyle = '#eadfd2'; x.font = `600 38px ${MR}`; let y = 340; wrap(x, c.tip, W - 160, 5).forEach(ln => { x.fillText(ln, 80, y); y += 54; });
+      const k = c.kbju, tot = k[1] * 4 + k[2] * 9 + k[3] * 4 || 1, cx = 270, cy = 820, R = 150;
+      let a0 = -Math.PI / 2; [[k[1] * 4, '#5fd394'], [k[2] * 9, '#ffb347'], [k[3] * 4, '#7aa7ff']].forEach(([val, col]) => { const a1 = a0 + val / tot * Math.PI * 2; x.beginPath(); x.arc(cx, cy, R, a0, a1); x.lineWidth = 48; x.strokeStyle = col; x.stroke(); a0 = a1; });
+      x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = `900 72px ${PF}`; x.fillText(k[0], cx, cy + 14); x.font = `700 26px ${MR}`; x.fillStyle = '#b6a698'; x.fillText('ккал / 100 г', cx, cy + 56);
+      x.textAlign = 'left'; [['Белки', k[1], '#5fd394'], ['Жиры', k[2], '#ffb347'], ['Углеводы', k[3], '#7aa7ff']].forEach(([t, val, col], i) => { const yy = 740 + i * 72; x.fillStyle = col; rr(x, 500, yy - 30, 30, 30, 8); x.fill(); x.fillStyle = '#fff'; x.font = `700 40px ${MR}`; x.fillText(`${t}: ${val} г`, 550, yy); });
+      x.fillStyle = 'rgba(255,255,255,.55)'; x.font = `600 28px ${MR}`; x.fillText('КБЖУ сырого мяса, приблизительно', 500, 960);
+      x.textAlign = 'center'; x.fillStyle = grad(x, 300, 780); x.font = `900 56px ${PF}`; x.fillText('Сохраните, чтобы не потерять 📌', W / 2, 1140); foot(x, 4); out.push(cv); }
+    return out;
+  }
+  async function carouselOpen(o) {
+    o = Object.assign({ ts: Date.now() }, o);
+    const box = modal.open(`<h2 class="mh2">${icon('share')}Карусель для поста</h2><p class="wsub">4 слайда 1080×1350 — листайте превью</p><div class="car"><div class="story-load">Рисую…</div></div>
+<div class="story-btns"><button class="cta rp" id="carShare">${icon('share')}Поделиться всеми</button><button class="ghostbtn rp" id="carSave">Сохранить</button></div>
+<div class="capbox"><div class="caph"><b>Подпись к посту</b></div><textarea id="carCap" rows="8"></textarea><button class="ghostbtn rp" id="carCopy">${icon('book')}Скопировать подпись</button></div>`, 'mstory');
+    $('#carCap', box).value = caption(o, 1);
+    const cvs = await drawCarousel(o), files = await Promise.all(cvs.map((cv, i) => toFile(cv, `steak-${o.cut}-${i + 1}.jpg`)));
+    $('.car', box).innerHTML = files.map(f => `<img src="${URL.createObjectURL(f)}" alt="">`).join('');
+    box.addEventListener('click', e => {
+      if (e.target.closest('#carShare')) shareOrSave(files, 'Стейк', $('#carCap', box).value);
+      if (e.target.closest('#carSave')) files.forEach(f => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); });
+      if (e.target.closest('#carCopy')) copyText($('#carCap', box).value);
+    });
+    prog.xp(10, 'Карусель для поста');
+  }
+
+  // ======================= КОЛЛАЖ ПРОЦЕССА =======================
+  function collageOpen(cutId) {
+    const c = byId[cutId]; let photos = [];
+    const LB = ['Сырой', 'На огне', 'Разрез', 'Подача'];
+    const box = modal.open(`<h2 class="mh2">${icon('camera')}Коллаж процесса</h2><p class="wsub">Выберите до 4 фото по порядку: сырой → на огне → разрез → подача</p>
+<label class="jfphoto rp"><input type="file" accept="image/*" multiple id="colIn" hidden><span class="jfph-in">${icon('camera')}<b>Выбрать фото</b><small>до 4 штук</small></span></label>
+<div class="story-wrap" id="colPrev"></div><div class="story-btns" id="colBtns" hidden><button class="cta rp" id="colShare">${icon('share')}Поделиться</button><button class="ghostbtn rp" id="colSave">Сохранить</button></div>`, 'mstory');
+    let file = null;
+    $('#colIn', box).addEventListener('change', async e => {
+      const fs = [...(e.target.files || [])].slice(0, 4); if (!fs.length) return;
+      $('#colPrev', box).innerHTML = '<div class="story-load">Собираю…</div>';
+      photos = await Promise.all(fs.map(f => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(f); })));
+      const imgs = (await Promise.all(photos.map(p => loadImg(p).catch(() => null)))).filter(Boolean);
+      await fontsReady();
+      const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+      x.fillStyle = '#0f0b09'; x.fillRect(0, 0, W, H); x.textAlign = 'center';
+      x.fillStyle = '#ffcfae'; x.font = `800 28px ${MR}`; x.fillText('КАК Я ГОТОВИЛ', W / 2, 80); x.fillStyle = '#fff6ec'; fit(x, c.name, W - 120, 70, '900', PF); x.fillText(c.name, W / 2, 150);
+      const n = imgs.length, top = 190, G = 16, pad = 40, aw = W - pad * 2, ah = H - top - 110;
+      const cells = n === 1 ? [[0, 0, aw, ah]] : n === 2 ? [[0, 0, aw, (ah - G) / 2], [0, (ah + G) / 2, aw, (ah - G) / 2]] : n === 3 ? [[0, 0, aw, (ah - G) * .58], [0, (ah - G) * .58 + G, (aw - G) / 2, (ah - G) * .42], [(aw + G) / 2, (ah - G) * .58 + G, (aw - G) / 2, (ah - G) * .42]] : [[0, 0, (aw - G) / 2, (ah - G) / 2], [(aw + G) / 2, 0, (aw - G) / 2, (ah - G) / 2], [0, (ah + G) / 2, (aw - G) / 2, (ah - G) / 2], [(aw + G) / 2, (ah + G) / 2, (aw - G) / 2, (ah - G) / 2]];
+      imgs.forEach((im, i) => { const [cx, cy, cw, ch] = cells[i]; coverR(x, im, pad + cx, top + cy, cw, ch, 22); x.font = `800 28px ${MR}`; const t = `${i + 1}. ${LB[i]}`, w = x.measureText(t).width + 40; rr(x, pad + cx + 18, top + cy + 18, w, 52, 26); x.fillStyle = 'rgba(10,8,7,.7)'; x.fill(); x.fillStyle = '#ffd2b3'; x.textAlign = 'left'; x.fillText(t, pad + cx + 38, top + cy + 54); x.textAlign = 'center'; });
+      x.fillStyle = 'rgba(255,207,174,.65)'; x.font = `800 26px ${MR}`; x.fillText('🔥 СТЕЙК·ГИД', W / 2, H - 50);
+      file = await toFile(cv, `steak-collage.jpg`);
+      $('#colPrev', box).innerHTML = `<img class="story-img wide" src="${URL.createObjectURL(file)}" alt="Коллаж">`; $('#colBtns', box).hidden = false;
+      prog.xp(10, 'Коллаж процесса');
+    });
+    box.addEventListener('click', e => {
+      if (e.target.closest('#colShare') && file) shareOrSave([file], 'Мой стейк');
+      if (e.target.closest('#colSave') && file) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); }
+    });
+  }
+
+  // ======================= СТИКЕР ПРОЖАРКИ =======================
+  async function stickerOpen(cutId) {
+    const c = byId[cutId]; let li = bestLvl(c);
+    const box = modal.open(`<h2 class="mh2">${icon('spark')}Стикер прожарки</h2><p class="wsub">Прозрачный PNG — наложите поверх своего фото в сторис</p>
+<div class="stys">${D.lv.map((L, i) => `<button data-stl="${i}" class="${i === li ? 'on' : ''}" style="--c:${L.c}">${L.short}</button>`).join('')}</div>
+<div class="story-wrap stk"></div><div class="story-btns"><button class="cta rp" id="stkCopy">${icon('book')}Скопировать</button><button class="ghostbtn rp" id="stkShare">${icon('share')}Поделиться</button></div><p class="cred">Скопируйте стикер и вставьте его в сторис Instagram: долгое нажатие → «Вставить».</p>`, 'mstory');
+    let file = null;
+    async function draw() {
+      await fontsReady();
+      const L = D.lv[li], v = vals(c, li), W = 1000, H = 760, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+      drawSlice(x, 60, 40, W - 120, 470, L.t);
+      x.font = `900 64px ${PF}`; const t = `${L.en} · ${v.txt} °C`, w = x.measureText(t).width + 110;
+      rr(x, W / 2 - w / 2, 560, w, 120, 60); x.fillStyle = 'rgba(15,11,9,.88)'; x.fill(); x.lineWidth = 5; x.strokeStyle = L.c; x.stroke();
+      x.fillStyle = L.c; x.beginPath(); x.arc(W / 2 - w / 2 + 56, 620, 18, 0, 6.283); x.fill();
+      x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText(t, W / 2 - w / 2 + 88, 642);
+      file = await toFile(cv, `doneness-${L.short}.png`, 'image/png');
+      $('.stk', box).innerHTML = `<img class="story-img wide chk" src="${URL.createObjectURL(file)}" alt="Стикер">`;
+    }
+    box.addEventListener('click', async e => {
+      const b = e.target.closest('[data-stl]'); if (b) { li = +b.dataset.stl; $$('[data-stl]', box).forEach(x => x.classList.toggle('on', x === b)); draw(); return; }
+      if (e.target.closest('#stkCopy') && file) { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })]); toast('Стикер скопирован', 'Вставьте в сторис Instagram', '✨'); } catch (er) { shareOrSave([file], 'Стикер прожарки'); } return; }
+      if (e.target.closest('#stkShare') && file) shareOrSave([file], 'Стикер прожарки');
+    });
+    draw();
+  }
+
+  // ======================= СТУДИЯ INSTAGRAM =======================
+  let igPhoto = null, igPhotoCut = null, igCut = store.get('igCut', 'ribeye');
+  function renderIG() {
+    const box = $('#igStudio'); if (!box) return;
+    box.innerHTML = `<h2>Студия Instagram</h2><p class="wsub">Сторис, карусели, коллажи и подписи — красиво и в пару нажатий</p>
+<div class="igsel"><select id="igCut">${D.cuts.map(c => `<option value="${c.id}"${c.id === igCut ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+<label class="igph rp${igPhoto && igPhotoCut === igCut ? ' has' : ''}"><input type="file" accept="image/*" id="igPhoto" hidden>${igPhoto && igPhotoCut === igCut ? `<img src="${igPhoto}" alt="">` : icon('camera')}<span>${igPhoto && igPhotoCut === igCut ? 'Своё фото' : 'Своё фото'}</span></label></div>
+<div class="iggrid">
+<button class="igb rp" data-ig="story"><span>📱</span><b>Сторис</b><small>5 стилей</small></button>
+<button class="igb rp" data-ig="carousel"><span>🖼️</span><b>Карусель</b><small>4 слайда</small></button>
+<button class="igb rp" data-ig="collage"><span>🧩</span><b>Коллаж</b><small>процесс готовки</small></button>
+<button class="igb rp" data-ig="sticker"><span>✨</span><b>Стикер</b><small>срез прожарки</small></button>
+<button class="igb rp wide" data-ig="caption"><span>✍️</span><b>Подпись и хэштеги</b><small>готовый текст к посту</small></button></div>`;
+  }
+  const igO = () => ({ cut: igCut, photo: igPhoto && igPhotoCut === igCut ? igPhoto : null, ts: Date.now() });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-ig]');
+    if (b) {
+      buzz(8); const k = b.dataset.ig;
+      if (k === 'story') storyOpen(igO()); if (k === 'carousel') carouselOpen(igO()); if (k === 'collage') collageOpen(igCut); if (k === 'sticker') stickerOpen(igCut);
+      if (k === 'caption') { const box = modal.open(`<h2 class="mh2">${icon('book')}Подпись к посту</h2><div class="capbox"><textarea id="cap2" rows="12"></textarea><div class="story-btns"><button class="cta rp" id="cap2c">${icon('book')}Скопировать</button><button class="ghostbtn rp" id="cap2m">Другой вариант</button></div></div>`, 'mform'); let k2 = 0; const set = () => { $('#cap2', box).value = caption(igO(), k2); }; set(); box.addEventListener('click', ev => { if (ev.target.closest('#cap2c')) copyText($('#cap2', box).value); if (ev.target.closest('#cap2m')) { k2++; set(); } }); }
+      return;
+    }
+    const a = e.target.closest('[data-act]');
+    if (a && a.dataset.act === 'shop') { addRecipe(a.dataset.id); return; }
+    if (a && a.dataset.act === 'ig') { igCut = a.dataset.id; store.set('igCut', igCut); renderIG(); storyOpen({ cut: igCut, ts: Date.now() }); }
+  });
+  document.addEventListener('change', async e => {
+    if (e.target.id === 'igCut') { igCut = e.target.value; store.set('igCut', igCut); renderIG(); return; }
+    if (e.target.id === 'igPhoto') {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const url = URL.createObjectURL(f), im = await loadImg(url).catch(() => null); if (!im) return;
+      const k = Math.min(1, 1600 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = im.width * k; cv.height = im.height * k; cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      igPhoto = cv.toDataURL('image/jpeg', .86); igPhotoCut = igCut; URL.revokeObjectURL(url); renderIG(); toast('Фото добавлено', 'Оно будет в сторис, карусели и «До / после»', '📷');
+    }
+  });
+
+  // ======================= РЕЖИМ «СОЛНЦЕ» И РЕЗЕРВНАЯ КОПИЯ =======================
+  const root = document.documentElement;
+  if (store.get('sun', false)) root.classList.add('sun');
+  SGX.settingsRows = () => `<button class="setr rp" data-set="sun"><span class="sic">${icon('spark')}</span><span class="stx"><b>Режим «Солнце»</b><small>Светлая контрастная тема для улицы</small></span><span class="sw${root.classList.contains('sun') ? ' on' : ''}"><i></i></span></button>
+<button class="setr rp" data-set="export"><span class="sic">${icon('share')}</span><span class="stx"><b>Сохранить копию</b><small>Журнал, фото, награды, избранное, покупки — в файл</small></span>${icon('next')}</button>
+<label class="setr rp" data-set="import"><input type="file" accept="application/json,.json" id="impIn" hidden><span class="sic">${icon('book')}</span><span class="stx"><b>Восстановить из копии</b><small>Выберите сохранённый файл</small></span>${icon('next')}</label>`;
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('#sets [data-set]'); if (!b) return;
+    if (b.dataset.set === 'sun') { root.classList.toggle('sun'); store.set('sun', root.classList.contains('sun')); S2.renderSettings(); buzz(8); }
+    if (b.dataset.set === 'export') {
+      const data = { app: 'steak-guide', v: 1, ts: Date.now(), log: (await db.all()) || [], prog: store.get('prog', null), favs: store.get('favs', []), notes: store.get('notes', {}), shop: store.get('shop', []), party: store.get('party', null) };
+      const d = new Date(), name = `steak-guide-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+      const file = new File([JSON.stringify(data)], name, { type: 'application/json' });
+      await shareOrSave([file], 'Копия Стейк-гида'); toast('Копия готова', 'Сохраните файл в «Файлы» или iCloud', '💾');
+    }
+  });
+  document.addEventListener('change', async e => {
+    if (e.target.id !== 'impIn') return;
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    try {
+      const data = JSON.parse(await f.text()); if (data.app !== 'steak-guide') throw new Error('not ours');
+      const have = new Set(((await db.all()) || []).map(x => x.ts + x.cut)); let n = 0;
+      for (const it of data.log || []) { if (have.has(it.ts + it.cut)) continue; const c = Object.assign({}, it); delete c.id; await db.add(c); n++; }
+      store.set('favs', [...new Set([...(store.get('favs', [])), ...(data.favs || [])])]);
+      store.set('notes', Object.assign({}, data.notes || {}, store.get('notes', {})));
+      const ids = new Set(list.map(x => x.t)); (data.shop || []).forEach(x => { if (!ids.has(x.t)) list.push(x); }); save();
+      if (data.prog) { const p = store.get('prog', null) || { xp: 0, got: {}, n: {} }; p.xp = Math.max(p.xp, data.prog.xp || 0); p.got = Object.assign({}, data.prog.got || {}, p.got); store.set('prog', p); }
+      toast('Копия восстановлена', `Записей добавлено: ${n}`, '✅'); confetti(50); S2.journal.render(); prog.renderRank(); prog.renderAch();
+    } catch (er) { toast('Не получилось', 'Это не файл копии Стейк-гида', '⚠️'); }
+    e.target.value = '';
+  });
+
+  // ======================= СТАРТ =======================
+  bus.on('tab', t => { if (t === 'me') { renderShop(); renderIG(); } });
+  renderShop(); renderIG(); S2.renderSettings();
 })();
 </script>
 </body>
