@@ -1278,7 +1278,8 @@ html.sun .aurora,html.sun #embers{display:none}
 .pcp{position:relative;display:block;aspect-ratio:4/3;border-radius:11px;overflow:hidden;background:#2a1d15}
 .pcp img,.pcp .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pcp svg{position:absolute;inset:0;width:100%}
-.pcard{padding:12px;border-radius:18px;background:linear-gradient(150deg,rgba(255,122,51,.14),rgba(48,38,31,.65) 60%);border:1px solid rgba(255,150,80,.3);margin-bottom:12px;animation:sfade .45s var(--smooth,ease)}
+.pcard{padding:12px;border-radius:18px;background:linear-gradient(150deg,rgba(255,122,51,.14),rgba(48,38,31,.65) 60%);border:1px solid rgba(255,150,80,.3);margin-bottom:12px}
+.pcard.anim{animation:sfade .45s var(--smooth,ease)}
 .pc-t small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ember)}
 .pc-t b{display:block;font:800 18px/1.2 var(--f-display);margin-top:2px}
 .pc-t span{font-size:12px;color:var(--muted)}
@@ -1332,6 +1333,13 @@ html.sun .aurora,html.sun #embers{display:none}
 .ckf-save{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:12px;border-radius:14px;font-size:14px;font-weight:800;color:#ffd2b3;background:rgba(255,255,255,.05);border:1px dashed rgba(255,150,80,.45)}
 .ckf-save .ic{width:17px;height:17px;color:var(--ember)}
 .ckf-add small{font-size:10.5px;font-weight:600;color:#e9a9bd;opacity:.85;text-align:center;padding:0 6px}
+/* v9d */
+/* режим «Солнце»: эмодзи v9 не превращаются в негатив */
+html.sun .ckph-ic,html.sun .ckf-e,html.sun .ckf-b button>span:first-child,html.sun .pmeat>span,html.sun .jempty>span{filter:invert(1) hue-rotate(180deg)}
+/* v9e */
+/* длинный шаг (с карточкой кадра) прокручивается с самого начала: по центру только то, что помещается */
+.cook-stage{justify-content:flex-start}
+.cook-stage>*{margin-top:auto;margin-bottom:auto}
 </style>
 <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('sg-splash')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('splash-on')}catch(e){}</script>
 </head>
@@ -2015,7 +2023,7 @@ html.sun .aurora,html.sun #embers{display:none}
     if (t.matches('[data-cut]')) { openSheet(t.dataset.cut, false, t); }
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { if (!$('#cook').hidden) cook.close(); else closeSheet(); }
+    if (e.key === 'Escape') { if (!$('#cook').hidden) cook.tryClose(); else closeSheet(); }
     const z = e.target.closest && e.target.closest('.zone, tr[data-cut]');
     if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); z.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
   });
@@ -2141,7 +2149,7 @@ ${kbjuHTML(c)}
     }
     if (!fromPop && history.state && history.state.sheet) history.back();
   }
-  window.addEventListener('popstate', () => { if (!$('#cook').hidden) cook.close(true); else closeSheet(true); });
+  window.addEventListener('popstate', () => { if (!$('#cook').hidden) cook.popClose(); else closeSheet(true); });
   sheet.addEventListener('click', e => {
     const s = e.target.closest('[data-st]'); if (s) { buzz(5); setSheetTab(s.dataset.st); return; }
     const l = e.target.closest('[data-sl]'); if (l) { curLvl = +l.dataset.sl; buzz(5); renderSheetLvl(); fx.burstAt(l, 10, 46); return; }
@@ -2191,17 +2199,18 @@ ${kbjuHTML(c)}
       // сырой — всегда первый шаг; «на огне» — первая обжарка; «разрез» и «подача» — только если шаг о них,
       // иначе их предложит экран «Готово» (резать стейк во время отдыха нельзя)
       const m = { 0: 'raw' }, find = (re, from) => { for (let k = Math.max(1, from); k < nMain; k++) if (!m[k] && re.test(list[k])) return k; return -1; };
-      let f = find(/(обжар|жарьте|на угл|над угл|гриль|чугун|сковород|шампур|раскалите)/i, 1);
+      let f = find(/(обжар|жарьте|на угл|над угл)/i, 1);
+      if (f < 0) f = find(/(гриль|чугун|сковород|шампур|раскалите)/i, 1);
       if (f < 0) f = find(/(переворач|пеките|на решётк|положите)/i, 1);
       if (f > 0) m[f] = 'fire';
       const cu = find(/(нарежьте|разрежьте|нарезк|срежьте|срезайте|ломтями|медальонами|режьте)/i, f + 1);
       if (cu > 0) m[cu] = 'cut';
       const sv = nMain - 1;
-      if (sv > 0 && !m[sv] && /(полейте|посыпьте|подавайте|выложите|соберите|на тарелк|на доск|подач)/i.test(list[sv])) m[sv] = 'serve';
+      if (sv > 0 && nMain === list.length && !m[sv] && /(полейте|посыпьте|подавайте|выложите|соберите|на тарелк|на доск|подач)/i.test(list[sv])) m[sv] = 'serve';
       return m;
     }
     const photoList = () => ['raw', 'fire', 'cut', 'serve'].filter(k => photos[k]).map(k => ({ m: k, label: LBL[k], src: photos[k] })).concat(extra.map(src => ({ m: 'extra', label: LBL.extra, src })));
-    const keepAsk = () => { const n = photoList().length; return !n || used || confirm(`Закрыть режим готовки? Снятые кадры (${n}) не сохранятся — сначала сохраните их в «Фото» или соберите пост.`); };
+    const keepAsk = () => { const n = photoList().length; return !n || used || confirm(`Закрыть режим готовки? Снятые кадры (${n}) пропадут: в «Фото» iPhone они сами не попадают. Чтобы оставить их, нажмите «Сохранить кадры в «Фото»».`); };
     const shrink = file => new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .85)); }; im.onerror = no; im.src = u; });
     const cardHTML = mo => `<div class="ckph${photos[mo] ? ' got' : ''}"><span class="ckph-ic">📸</span><div class="ckph-t"><b>Кадр для Instagram: ${MOM[mo][0]}</b><small>${photos[mo] ? 'Готово! Можно переснять' : MOM[mo][1]}</small></div><label class="ckph-btn rp"><input type="file" accept="image/*" capture="environment" data-ckph="${mo}" hidden>${photos[mo] ? `<img src="${photos[mo]}" alt="">` : icon('camera') + '<span>Сфоткать</span>'}</label></div>`;
     const promptHTML = k => moments[k] ? cardHTML(moments[k]) : '';
@@ -2209,6 +2218,7 @@ ${kbjuHTML(c)}
       fin = true; el.classList.add('fin'); stopRun(); clearTimeout(autoT);
       const list = photoList(), n = list.length, need = ['cut', 'serve'].find(k => !photos[k]);
       prog.innerHTML = steps.map(() => '<i class="done"></i>').join('');
+      const keep = stage.scrollTop;
       stage.innerHTML = `<div class="ck-fin"><div class="ckf-e">🎉</div><h2>Готово! Приятного аппетита</h2>
 <p>${n ? `Вы сняли ${n} ${n === 1 ? 'кадр' : n < 5 ? 'кадра' : 'кадров'} — соберём красивый пост?` : 'Сделайте пару кадров — и соберём красивый пост'}</p>
 ${need ? cardHTML(need) : ''}
@@ -2216,6 +2226,7 @@ ${n ? `<div class="ckf-ph">${list.map((p, k) => `<figure style="--k:${k}"><img s
 ${n ? `<button class="ckf-save rp" data-cookig="save">${icon('share')}<span>Сохранить кадры в «Фото» (${n})</span></button>` : ''}
 <div class="ckf-b"><button class="rp" data-cookig="story"><span>📱</span><b>Сторис</b></button><button class="rp" data-cookig="collage"${n ? '' : ' disabled'}><span>🧩</span><b>Коллаж</b></button><button class="rp" data-cookig="carousel"><span>🖼️</span><b>Карусель</b></button><button class="rp" data-cookig="journal"><span>📖</span><b>В журнал</b></button></div>
 <button class="ghostbtn rp" data-cook-close2>Закрыть</button></div>`;
+      stage.scrollTop = first ? 0 : keep; bindPh();
       if (first && need === 'cut') fx.say('Нарежьте стейк поперёк волокон и сфоткайте разрез для Instagram.', true);
     }
     function parse(text) {
@@ -2270,6 +2281,7 @@ ${n ? `<button class="ckf-save rp" data-cookig="save">${icon('share')}<span>Со
       stage.innerHTML = `<div class="ck-step from-${dir || 'r'}"><div class="ck-n">Шаг ${i + 1} из ${steps.length}</div><p class="ck-t">${esc(s.t)}</p>
 ${promptHTML(i)}${s.temp ? `<div class="tpchip big">${icon('thermo')}TempPro: Target <b>${s.temp}°</b></div>` : ''}${ring}
 ${s.tm ? '' : '<div class="ck-tap">Нажмите «Дальше», когда будете готовы</div>'}</div>`;
+      stage.scrollTop = 0; bindPh();
       $('#ckPrev').disabled = i === 0;
       $('#ckNext').innerHTML = i === steps.length - 1 ? 'Готово' + icon('check') : 'Дальше' + icon('next');
       if (s.tm) {
@@ -2317,25 +2329,28 @@ ${s.tm ? '' : '<div class="ck-tap">Нажмите «Дальше», когда �
       bus.emit('cook:done', { cut: curCook.id, kind: curCook.kind, title: $('#ckTitle').textContent });
       alarm('Приятного аппетита!', 'Режьте поперёк волокон', 'Готово! Приятного аппетита!');
       const r = stage.getBoundingClientRect(); fx.sparks(r.left + r.width / 2, r.top + r.height / 3, 40, 170);
-      setTimeout(() => showFinish(true), 900);
+      clearTimeout(autoT); autoT = setTimeout(() => showFinish(true), 900);
     }
     $('#ckPrev').addEventListener('click', () => { if (i > 0) { buzz(6); show(i - 1, 'l'); } });
     $('#ckNext').addEventListener('click', () => { buzz(6); if (i < steps.length - 1) show(i + 1, 'r'); else finish(); });
     $('#ckVoice').addEventListener('click', () => { fx.setVoice(!fx.isVoice()); voiceBtn(); if (fx.isVoice()) fx.say('Голос включён'); });
     $('[data-cook-close]').addEventListener('click', () => { if (keepAsk()) close(); });
-    stage.addEventListener('click', e => { if (e.target.closest('#ckGo')) { if (run && run.running) pauseRun(); else startRun(); return; } if (e.target.closest('[data-cookig]')) used = true; if (e.target.closest('[data-cook-close2]') && keepAsk()) close(); });
-    el.addEventListener('change', async e => {
-      const inp = e.target.closest('[data-ckph]'); if (!inp) return;
+    stage.addEventListener('click', e => { if (e.target.closest('#ckGo')) { if (run && run.running) pauseRun(); else startRun(); return; } if (e.target.closest('[data-cook-close2]') && keepAsk()) close(); });
+    async function onPhoto(inp) {
       const f = inp.files && inp.files[0]; if (!f) return;
       try {
         const src = await shrink(f), m = inp.dataset.ckph;
         if (m === 'extra') extra.push(src); else photos[m] = src; used = false;
-        buzz([12, 40, 12]); fx.burstAt(inp.parentElement, 14, 60);
+        buzz([12, 40, 12]); if (inp.isConnected) fx.burstAt(inp.parentElement, 14, 60);
         if (window.SG2) SG2.toast('Кадр сохранён', 'В конце соберём из него сторис или коллаж', '📸', { ms: 2400 });
-        if (fin) showFinish(); else { const box = $('.ckph', stage); if (box) box.outerHTML = promptHTML(i); }
-      } catch (er) { /* не открылось фото */ }
-      inp.value = '';
-    });
+        if (el.hidden) return;
+        if (fin) showFinish(); else { const box = $('.ckph', stage); if (box) { box.outerHTML = promptHTML(i); bindPh(); } }
+      } catch (er) { if (window.SG2) SG2.toast('Не удалось открыть фото', 'Попробуйте снять ещё раз', '📷'); }
+      inp.value = ''; pend = null;
+    }
+    let pend = null;
+    function bindPh() { $$('[data-ckph]', stage).forEach(x => { x.onchange = () => onPhoto(x); x.onclick = () => { pend = x; }; }); }
+    $$('.cook-top [data-ckph]', el).forEach(x => { x.onchange = () => onPhoto(x); });
     (() => { // свайп влево/вправо — шаги
       let x0 = null, y0 = 0;
       stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
@@ -2344,7 +2359,8 @@ ${s.tm ? '' : '<div class="ck-tap">Нажмите «Дальше», когда �
         if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0 && i < steps.length - 1) show(i + 1, 'r'); else if (dx > 0 && i > 0) show(i - 1, 'l'); }
       });
     })();
-    return { open, close, photos: () => ({ cut: curCook.id, list: photoList() }) };
+    const popClose = () => { if (el.classList.contains('open') && photoList().length && !used) { history.pushState({ cook: 1 }, '', location.hash); if (keepAsk()) close(); } else close(true); };
+    return { open, close, popClose, tryClose: () => { if (keepAsk()) close(); }, saved: () => { used = true; }, photos: () => ({ cut: curCook.id, list: photoList() }) };
   })();
 
   // ---------------- симулятор прожарки ----------------
@@ -2670,7 +2686,7 @@ ${res.map((r, k) => { const m = Math.max(55, Math.round(97 * r.s / top)), v = va
     return { render() { if (!box.innerHTML) render(); } };
   })();
 
-  window.SG = { D, byId, fx, bus, store, buzz, esc, icon, nf, pic, vals, verdict, best, bestLvl, lvTxt, fmt, pct, sideSec, restSec, defTh, defW, reduce, $, $$, openSheet: (id) => openSheet(id), cookPhotos: () => cook.photos(), setTab: t => setTab(t), markLoaded, revealScan, sheetOpen: () => sheetOpen() };
+  window.SG = { D, byId, fx, bus, store, buzz, esc, icon, nf, pic, vals, verdict, best, bestLvl, lvTxt, fmt, pct, sideSec, restSec, defTh, defW, reduce, $, $$, openSheet: (id) => openSheet(id), cookPhotos: () => cook.photos(), cookSaved: () => cook.saved(), setTab: t => setTab(t), markLoaded, revealScan, sheetOpen: () => sheetOpen() };
 
   if (store.get('cowUsed', 0) && $('.cow')) $('.cow').classList.add('used');
 
@@ -3291,7 +3307,7 @@ ${tipF ? `<path class="link" d="M${tipT[0]} ${tipT[1]} Q ${(tipT[0] + tipF[0]) /
   // ================= события приложения =================
   const askLog = (pre, title) => toast(title, 'Записать в журнал и получить XP?', '🥩', { btn: 'Записать', onBtn: () => journal.form(pre) });
   bus.on('timer:done', d => { prog.xp(20, 'Стейк по таймеру'); prog.award('first'); if (d.cut === 'tomahawk') prog.award('tomahawk'); prog.night(); setTimeout(() => askLog(d, 'Стейк готов!'), 2600); });
-  bus.on('cook:done', d => { prog.xp(30, 'Готовка по шагам'); prog.award('first'); if (d.kind === 'r') prog.award('chef'); if (/Су-вид/i.test(d.title)) prog.award('sousvide'); if (d.cut === 'tomahawk') prog.award('tomahawk'); prog.night(); setTimeout(() => askLog({ cut: d.cut }, 'Блюдо готово!'), 3000); });
+  bus.on('cook:done', d => { prog.xp(30, 'Готовка по шагам'); prog.award('first'); if (d.kind === 'r') prog.award('chef'); if (/Су-вид/i.test(d.title)) prog.award('sousvide'); if (d.cut === 'tomahawk') prog.award('tomahawk'); prog.night(); });
   bus.on('party:done', d => { prog.xp(40, 'Вечеринка'); prog.award('first'); if (d.guests.length >= 4) prog.award('party'); prog.night(); });
   bus.on('quiz:done', () => { prog.xp(5); prog.award('quiz'); });
   bus.on('tab', t => { if (t === 'me') { prog.renderRank(); prog.renderAch(); journal.render(); renderSettings(); } if (t === 'fun') setFun(store.get('fun', 'quiz')); });
@@ -3383,31 +3399,64 @@ ${window.SGX && SGX.settingsRows ? SGX.settingsRows() : ''}
   // ======================= СПИСОК ПОКУПОК =======================
   const DEPS = [
     ['meat', 'Мясо', '🥩', /(стейк|рибай|филе|шатобриан|томагавк|стриплойн|тибон|портерхаус|пиканья|сирлоин|трай-тип|флэт|денвер|чак-ролл|петитенер|шорт-риб|мачете|онглет|флэнк|бавет|каубой|вырезк)/i],
-    ['tools', 'Для мангала', '🔥', /(угл|розжиг|щипц|термометр|фольг|перчат|щётк|щетк|спичк|зажигал|доск|полотенц|шампур|щеп|решётк)/i],
-    ['dairy', 'Молочное и яйца', '🧈', /(сливочн|сливк|сметан|крем-фреш|сыр|горгонзол|дор блю|желтк|яйц)/i],
+    ['tools', 'Для мангала', '🔥', /(угл|розжиг|щипц|термометр|фольг|перчат|щётк|щетк|спичк|зажигал|доск|полотенц|шампур|щеп(?!от)|решётк)/i],
+    ['dairy', 'Молочное и яйца', '🧈', /(сливочн|сливк|сливок|сметан|крем-фреш|сыр|горгонзол|дор блю|желтк|яйц)/i],
     ['veg', 'Овощи, зелень, фрукты', '🥬', /(лук|шалот|чеснок|петрушк|кинз|укроп|помидор|черри|огур|лайм|лимон|апельсин|болгарск|руккол|гриб|шампиньон|белых|авокадо|тимьян|розмарин|эстрагон|базилик|мят|халапеньо|чили|груш|киви|картоф|салат|зелен|шнитт|имбир|брокколи)/i],
     ['pantry', 'Бакалея и соусы', '🫙', /(соев|уксус|вин(о|а)|коньяк|бульон|мёд|сахар|мисо|кунжут|оливков|без запаха|масл|горчиц|хрен|каперс|анчоус|рыбн|тортиль|хлеб|чиабатт|багет|рис\b|арахис|кимчи|мука|паст)/i],
-    ['spice', 'Соль и специи', '🧂', /(соль|перец|паприк|кумин|орегано|кофе|чесночн|специ|хлопья)/i],
+    ['spice', 'Соль и специи', '🧂', /(сол[ьи]|пер(?:ец|ца)|паприк|кумин|орегано|кофе|чесночн|специ|хлопья)/i],
   ];
   const depOf = t => (DEPS.find(d => d[3].test(t)) || ['other'])[0];
   const DEPN = Object.fromEntries(DEPS.map(d => [d[0], [d[1], d[2]]]).concat([['other', ['Другое', '🛒']]]));
   const GRILL = ['Угли — 1,5–2 кг на час жарки', 'Розжиг: стартер-труба или кубики', 'Спички или зажигалка', 'Щипцы длинные', 'Термометр TempSpike (зарядить!)', 'Фольга для отдыха мяса', 'Разделочная доска и острый нож', 'Крупная соль и перец', 'Термостойкие перчатки', 'Щётка для решётки', 'Бумажные полотенца'];
-  let list = store.get('shop', []);
+  let list = store.get('shop', []); list.forEach(x => { x.dep = depOf(x.t); });
   const save = () => { store.set('shop', list); renderShop(); };
-  function addLines(lines, src) {
-    let n = 0; const have = new Set(list.map(x => x.t.toLowerCase()));
-    lines.forEach(t => { t = String(t).trim(); if (!t || have.has(t.toLowerCase())) return; list.push({ id: uid(), t, dep: depOf(t), done: false, src: src || '' }); have.add(t.toLowerCase()); n++; });
-    save(); toast(n ? `Добавлено в список: ${n}` : 'Уже в списке', n ? 'Список — во вкладке «Покупки»' : 'Эти продукты уже есть', '🛒', { btn: n && SG.D && document.querySelector('[data-pane="shop"]').hidden ? 'Открыть' : null, onBtn: () => { if (SG.sheetOpen()) history.back(); SG.setTab('shop'); setTimeout(() => $('#shopBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 400); } });
+  const openShop = () => {
+    const go = () => { SG.setTab('shop'); setTimeout(() => $('#shopBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 400); };
+    if (!SG.sheetOpen()) { go(); return; }
+    let ok = false; const once = () => { if (!ok) { ok = true; go(); } };
+    addEventListener('popstate', () => setTimeout(once), { once: true }); setTimeout(once, 700); history.back();
+  };
+  function addLines(lines, src, replace) {
+    let n = 0, back = 0;
+    if (replace && src) { const mine = list.filter(x => x.src === src), all = mine.length > 0 && mine.every(x => x.done), was = list.length; list = list.filter(x => x.src !== src || (x.done && !all)); back = was - list.length; }
+    const idx = new Map(list.map(x => [x.t.toLowerCase(), x]));
+    lines.forEach(t => {
+      t = String(t).trim(); if (!t) return;
+      const ex = idx.get(t.toLowerCase());
+      if (ex) { if (ex.done && !(replace && ex.src === src)) { ex.done = false; n++; } return; }
+      const it = { id: uid(), t, dep: depOf(t), done: false, src: src || '' }; list.push(it); idx.set(t.toLowerCase(), it); n++;
+    });
+    save();
+    const any = n || back, title = back ? `Список обновлён: ${src}` : n ? `Добавлено в список: ${n}` : 'Уже в списке';
+    toast(title, any ? 'Список — во вкладке «Покупки»' : 'Эти продукты уже есть', '🛒', { btn: any && document.querySelector('[data-pane="shop"]').hidden ? 'Открыть' : null, onBtn: openShop });
     buzz(10); return n;
   }
   SGX.addLines = addLines;
-  const scaleLead = (t, k) => k === 1 ? t : t.replace(/^(\d+(?:[,.]\d+)?)(?:\s*[–-]\s*(\d+(?:[,.]\d+)?))?/, (m, a, b) => {
-    const f = x => { const v = +x.replace(',', '.') * k; return nf(Math.round(v * 10) / 10); };
-    return b ? `${f(a)}–${f(b)}` : f(a);
+  const FR = { '½': .5, '¼': .25, '¾': .75 }, QF = { .25: '¼', .5: '½', .75: '¾' };
+  const UNIT = /^\s*(?:г(?![а-яё])|кг|мл|л(?![а-яё])|ст\.|ч\.|см|мм|%|стакан|щепот)/i;
+  const NOUN = [['зубчик', 'зубчика', 'зубчиков'], ['веточка', 'веточки', 'веточек'], ['шалот', 'шалота', 'шалотов'], ['желток', 'желтка', 'желтков'], ['анчоус', 'анчоуса', 'анчоусов'], ['помидор', 'помидора', 'помидоров'], ['луковица', 'луковицы', 'луковиц']];
+  const GEN = [['лимона', 'лимонов'], ['лайма', 'лаймов'], ['апельсина', 'апельсинов']];
+  const PHR = [['красная луковица', 'красные луковицы', 'красных луковиц', 'красной луковицы'], ['болгарский перец', 'болгарских перца', 'болгарских перцев', 'болгарского перца'], ['тёртая груша', 'тёртые груши', 'тёртых груш', 'тёртой груши'], ['мелкий чили', 'мелких чили', 'мелких чили', 'мелкого чили']];
+  const agree = t => t.replace(/(\d+(?:,\d+)?|[½¼¾])(\s+)([а-яё]+)(\s+[а-яё]+)?/gi, (m, num, sp, w, w2) => {
+    const fr = /[½¼¾,]/.test(num), n = fr ? 0 : +num, one1 = n % 10 === 1 && n % 100 !== 11, few = n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20);
+    const pick = f => fr ? f[f.length > 3 ? 3 : 1] : one1 ? f[0] : few ? f[1] : f[2];
+    if (w2) { const ph = (w + ' ' + w2.trim()).toLowerCase(); for (const f of PHR) if (f.includes(ph)) return num + sp + pick(f); }
+    const lw = w.toLowerCase(), rest = w2 || '';
+    for (const f of NOUN) if (f.includes(lw)) return num + sp + pick(f) + rest;
+    for (const g of GEN) if (g.includes(lw)) return num + sp + (fr || one1 ? g[0] : g[1]) + rest;
+    return m;
   });
+  const scaleLead = (t, k) => k === 1 || /на кг/i.test(t) ? t : agree(scaleNum(t, k));
+  const scaleNum = (t, k) => t.replace(/(^|[\s:(])(½|¼|¾|\d+(?:[,.]\d+)?)(?:\s*[–-]\s*(\d+(?:[,.]\d+)?))?(?=\s)/g, (m, pre, x, y, off, str) => {
+    const cnt = !UNIT.test(str.slice(off + m.length)); // штучное — целыми, вверх
+    const f = s => { const v = (s in FR ? FR[s] : +s.replace(',', '.')) * k; if (v < 1) { const q = Math.max(.25, Math.round(v * 4) / 4); return QF[q] || '1'; } return cnt ? String(Math.ceil(v - 1e-9)) : nf(Math.round(v * 10) / 10); };
+    return pre + (y ? `${f(x)}–${f(y)}` : f(x));
+  });
+  const low = s => s.toLowerCase().replace(/ё/g, 'е');
+  const isSauce = (x, s) => { const nm = low(s.name), t = low(x).replace(/^соус\s+/, '').trim(), parts = nm.split(' — ')[0].split(' и ').map(p => p.replace(/^соус\s+/, '').trim()); return nm.includes(t) || parts.some(p => t.includes(p)); };
   function recipeLines(c, serv) {
     const k = serv / 2, per = c.bone ? 400 : 250;
-    return [`${c.name} — ${serv} порц., ≈ ${fmtW(serv * per)}`].concat(c.recipe.ing.slice(1).map(x => scaleLead(x, k)), c.recipe.sauce.ing.map(x => scaleLead(x, k)));
+    return [`${c.name} — ${serv} порц., ≈ ${fmtW(serv * per)}`].concat(c.recipe.ing.slice(1).filter(x => !isSauce(x, c.recipe.sauce)).map(x => scaleLead(x, k)), c.recipe.sauce.ing.map(x => scaleLead(x, k)));
   }
   function addRecipe(id) {
     const c = byId[id]; let serv = 2;
@@ -3416,35 +3465,45 @@ ${window.SGX && SGX.settingsRows ? SGX.settingsRows() : ''}
 <ul class="ing" id="svList"></ul><button class="cta rp" id="svAdd">${icon('plus')}Добавить в список</button>`, 'mform');
     const draw = () => { $('#svN', box).textContent = serv; $('#svList', box).innerHTML = recipeLines(c, serv).map(x => `<li><label><input type="checkbox" checked><span>${esc(x)}</span></label></li>`).join(''); };
     box.addEventListener('click', e => { const b = e.target.closest('[data-sv]'); if (b) { serv = Math.min(12, Math.max(1, serv + +b.dataset.sv)); buzz(5); draw(); } });
-    $('#svAdd', box).addEventListener('click', () => { const pick = $$('#svList li', box).filter(li => $('input', li).checked).map(li => $('span', li).textContent); addLines(pick, c.name); modal.close(); });
+    $('#svAdd', box).addEventListener('click', () => { const pick = $$('#svList li', box).filter(li => $('input', li).checked).map(li => $('span', li).textContent); addLines(pick, c.name, true); modal.close(); });
     draw();
   }
   // ---------- выбор стейка: что купить под конкретное блюдо ----------
   let pickCut = store.get('pickCut', 'ribeye'), pickServ = store.get('pickServ', 2), pickOff = new Set();
   if (!byId[pickCut]) pickCut = 'ribeye';
+  const pw = n => n === 1 ? 'кусок' : n < 5 ? 'куска' : 'кусков';
   function renderPick(scrollTo) {
     const box = $('#shopPick'); if (!box) return;
-    const c = byId[pickCut], per = c.bone ? 400 : 250, meatG = pickServ * per, pcs = Math.max(1, Math.round(meatG / SG.defW(c))), eat = c.bone ? .78 : 1;
+    box.innerHTML = `<h2>Какой стейк готовим?</h2>
+<div class="pchips" id="pChips">${D.cuts.map(x => `<button class="pchip${x.id === pickCut ? ' on' : ''}" data-pick="${x.id}"><span class="pcp${x.photo ? '' : ' ld'}">${pic(x.id)}</span><b>${esc(x.name)}</b></button>`).join('')}</div>
+<div id="pBody"></div>`;
+    if (D.single) $$('.pcp', box).forEach(p => p.classList.add('ld'));
+    renderPickBody(true);
+    const sel = $('.pchip.on', box); if (sel && scrollTo !== false) { const ch = $('#pChips', box); ch.scrollLeft = sel.offsetLeft - ch.clientWidth / 2 + sel.clientWidth / 2; }
+  }
+  function renderPickBody(anim) {
+    const body = $('#pBody'); if (!body) return;
+    const c = byId[pickCut], per = c.bone ? 400 : 250, meatG = pickServ * per, eat = c.bone ? .78 : 1;
+    const r = meatG / SG.defW(c), lo = Math.max(1, Math.floor(r + .15)), hi = Math.max(lo, Math.ceil(r - .15));
     const lines = recipeLines(c, pickServ), groups = {};
     lines.forEach((t, k) => { const d = depOf(t); (groups[d] = groups[d] || []).push([t, k]); });
     const order = DEPS.map(d => d[0]).concat(['other']).filter(k => groups[k]);
     const on = lines.filter((_, k) => !pickOff.has(k)).length;
-    box.innerHTML = `<h2>Какой стейк готовим?</h2>
-<div class="pchips" id="pChips">${D.cuts.map(x => `<button class="pchip${x.id === pickCut ? ' on' : ''}" data-pick="${x.id}"><span class="pcp${x.photo ? '' : ' ld'}">${pic(x.id)}</span><b>${esc(x.name)}</b></button>`).join('')}</div>
-<div class="pcard"><div class="pc-t"><small>Рецепт</small><b>${esc(c.recipe.title)}</b><span>${esc(c.recipe.time)}</span></div>
+    body.innerHTML = `<div class="pcard${anim ? ' anim' : ''}"><div class="pc-t"><small>Рецепт</small><b>${esc(c.recipe.title)}</b><span>${esc(c.recipe.time)}</span></div>
 <div class="servs"><span>Порций</span><div class="g-th"><button data-ps="-1" aria-label="Меньше">−</button><b>${pickServ}</b><button data-ps="1" aria-label="Больше">+</button></div></div>
-<div class="pmeat"><span>🥩</span><div><b>${esc(c.name)}: ≈ ${fmtW(meatG)}</b><small>${pcs} ${pcs === 1 ? 'кусок' : pcs < 5 ? 'куска' : 'кусков'} по ~${fmtW(SG.defW(c))}${c.bone ? ' с костью' : ''} · ≈ ${Math.round(meatG * eat * c.kbju[0] / 100)} ккал</small></div></div></div>
+<div class="pmeat"><span>🥩</span><div><b>${esc(c.name)}: ≈ ${fmtW(meatG)}</b><small>${lo === hi ? lo : lo + '–' + hi} ${pw(hi)} по ~${fmtW(SG.defW(c))}${c.bone ? ' с костью' : ''} · ≈ ${Math.round(meatG * eat * c.kbju[0] / 100)} ккал</small></div></div></div>
 ${order.map(k => `<div class="sgrp"><div class="sgh"><span>${DEPN[k][1]}</span>${DEPN[k][0]}</div><ul class="ing">${groups[k].map(([t, i2]) => `<li><label><input type="checkbox" data-pl="${i2}"${pickOff.has(i2) ? '' : ' checked'}><span>${esc(t)}</span></label></li>`).join('')}</ul></div>`).join('')}
 <button class="cta rp" data-padd${on ? '' : ' disabled'}>${icon('cart')}<span>Добавить в мой список (${on})</span></button>`;
-    if (!D.single) SG.markLoaded(box); else $$('.pcp', box).forEach(p => p.classList.add('ld'));
-    const sel = $('.pchip.on', box); if (sel && scrollTo !== false) { const ch = $('#pChips', box); ch.scrollLeft = sel.offsetLeft - ch.clientWidth / 2 + sel.clientWidth / 2; }
   }
   document.addEventListener('click', e => {
     const box = $('#shopPick'); if (!box || !box.contains(e.target)) return;
-    const keep = () => $('#pChips').scrollLeft;
-    const p = e.target.closest('[data-pick]'); if (p) { pickCut = p.dataset.pick; pickOff = new Set(); store.set('pickCut', pickCut); buzz(6); const sl = keep(); renderPick(false); $('#pChips').scrollLeft = sl; const s2 = $('.pchip.on'); if (s2) s2.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); return; }
-    const ps = e.target.closest('[data-ps]'); if (ps) { pickServ = Math.min(12, Math.max(1, pickServ + +ps.dataset.ps)); store.set('pickServ', pickServ); buzz(5); const sl = keep(); renderPick(false); $('#pChips').scrollLeft = sl; return; }
-    if (e.target.closest('[data-padd]')) { const ln = recipeLines(byId[pickCut], pickServ).filter((_, k) => !pickOff.has(k)); addLines(ln, byId[pickCut].name); setTimeout(() => $('#shopBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 250); }
+    const p = e.target.closest('[data-pick]');
+    if (p) {
+      if (p.dataset.pick !== pickCut) { pickCut = p.dataset.pick; pickOff = new Set(); store.set('pickCut', pickCut); $$('.pchip', box).forEach(x => x.classList.toggle('on', x === p)); renderPickBody(true); buzz(6); }
+      p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); return;
+    }
+    const ps = e.target.closest('[data-ps]'); if (ps) { const v = Math.min(12, Math.max(1, pickServ + +ps.dataset.ps)); if (v !== pickServ) { pickServ = v; store.set('pickServ', pickServ); renderPickBody(false); } buzz(5); return; }
+    if (e.target.closest('[data-padd]')) { const c = byId[pickCut], ln = recipeLines(c, pickServ).filter((_, k) => !pickOff.has(k)); addLines(ln, c.name, true); setTimeout(() => $('#shopBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 250); }
   });
   document.addEventListener('change', e => {
     const cb = e.target.closest('#shopPick [data-pl]'); if (!cb) return;
@@ -3846,7 +3905,7 @@ ${list.length ? order.map(k => `<div class="sgrp"><div class="sgh"><span>${DEPN[
     if (k === 'collage') collageOpen(cut, ls.map(p => p.src), ls.map(p => p.label));
     if (k === 'carousel') carouselOpen({ cut, photo: bestP, ts: Date.now() });
     if (k === 'journal') S2.journal.form({ cut, photo: bestP });
-    if (k === 'save' && ls.length) shareOrSave(ls.map((p, i) => dataFile(p.src, `steak-${cut}-${i + 1}.jpg`)), 'Мой стейк');
+    if (k === 'save' && ls.length) shareOrSave(ls.map((p, i) => dataFile(p.src, `steak-${cut}-${i + 1}.jpg`)), 'Мой стейк').then(ok => { if (ok && SG.cookSaved) SG.cookSaved(); });
   });
 
   bus.on('tab', t => { if (t === 'shop') { renderPick(); renderShop(); } if (t === 'me') renderIG(); });
