@@ -2326,6 +2326,22 @@ ${kbjuHTML(c)}
       if (sv > 0 && nMain === list.length && !m[sv] && /(полейте|посыпьте|подавайте|выложите|соберите|на тарелк|на доск|подач)/i.test(list[sv])) m[sv] = 'serve';
       return m;
     }
+    // ---- сохранение: если iOS выгрузит приложение, готовка продолжится с того же места ----
+    const kv = (() => {
+      let p = null;
+      const db = () => p || (p = new Promise((ok, no) => { try { const r = indexedDB.open('steakguide-cook', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } }));
+      const run2 = (mode, fn) => db().then(d => new Promise((ok, no) => { const t = d.transaction('kv', mode), r = fn(t.objectStore('kv')); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }));
+      return { get: k => run2('readonly', st => st.get(k)).catch(() => null), set: (k, v) => run2('readwrite', st => st.put(v, k)).catch(() => null), del: k => run2('readwrite', st => st.delete(k)).catch(() => null) };
+    })();
+    const persist = () => {
+      if (el.hidden || !curCook.id) return;
+      if (run && run.running) run.remain = run.endAt - Date.now();
+      store.set('cookNow', { id: curCook.id, kind: curCook.kind, i, fin, used, ts: Date.now(), run: run ? { pi: run.pi, remain: run.remain, endAt: run.endAt, running: run.running } : null });
+    };
+    const persistPh = () => { kv.set('photos', { photos, extra }); };
+    const forget = () => { store.set('cookNow', null); kv.del('photos'); };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) persist(); });
+    window.addEventListener('pagehide', persist);
     const photoList = () => ['raw', 'fire', 'cut', 'serve'].filter(k => photos[k]).map(k => ({ m: k, label: LBL[k], src: photos[k] })).concat(extra.map(src => ({ m: 'extra', label: LBL.extra, src })));
     const keepAsk = () => { const n = photoList().length; return !n || used || confirm(`Закрыть режим готовки? Снятые кадры (${n}) пропадут: в «Фото» iPhone они сами не попадают. Чтобы оставить их, нажмите «Сохранить кадры в «Фото»».`); };
     const shrink = file => new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .85)); }; im.onerror = no; im.src = u; });
@@ -2343,7 +2359,7 @@ ${n ? `<div class="ckf-ph">${list.map((p, k) => `<figure style="--k:${k}"><img s
 ${n ? `<button class="ckf-save rp" data-cookig="save">${icon('share')}<span>Сохранить кадры в «Фото» (${n})</span></button>` : ''}
 <div class="ckf-b"><button class="rp" data-cookig="story"><span>📱</span><b>Сторис</b></button><button class="rp" data-cookig="collage"${n ? '' : ' disabled'}><span>🧩</span><b>Коллаж</b></button><button class="rp" data-cookig="carousel"><span>🖼️</span><b>Карусель</b></button><button class="rp" data-cookig="journal"><span>📖</span><b>В журнал</b></button></div>
 <button class="ghostbtn rp" data-cook-close2>Закрыть</button></div>`;
-      stage.scrollTop = first ? 0 : keep; bindPh();
+      stage.scrollTop = first ? 0 : keep; bindPh(); persist();
       if (first && need === 'cut') fx.say('Нарежьте стейк поперёк волокон и сфоткайте разрез для Instagram.', true);
     }
     function parse(text) {
@@ -2360,7 +2376,7 @@ ${n ? `<button class="ckf-save rp" data-cookig="save">${icon('share')}<span>Со
     }
     const tempOf = t => { const m = t.match(/(?:при|до)\s*(\d+)\s*°C/); return m ? +m[1] : null; };
     const voiceBtn = () => { const b = $('#ckVoice'); const on = fx.isVoice(); b.innerHTML = icon(on ? 'voice' : 'mute'); b.classList.toggle('off', !on); b.hidden = !fx.hasTTS; };
-    function open(id, kind) {
+    function open(id, kind, st) {
       const c = byId[id]; if (!c) return;
       let title, list;
       if (kind === 'r') {
@@ -2374,14 +2390,40 @@ ${n ? `<button class="ckf-save rp" data-cookig="save">${icon('share')}<span>Со
       el.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('open')));
       document.documentElement.classList.add('lock');
       fx.unlock(); fx.lock('cook'); voiceBtn();
+      if (st) { history.pushState({ cook: 1 }, '', location.hash); restore(st); return; }
+      forget();
       fx.say(`Готовим: ${c.name}. ${title}.`);
       show(0, 'r', true);
       history.pushState({ cook: 1 }, '', location.hash);
       buzz(12);
     }
+    function restore(st) {
+      used = !!st.used;
+      if (st.fin) { i = steps.length - 1; showFinish(true); }
+      else {
+        show(Math.min(st.i || 0, steps.length - 1), 'r');
+        if (run && st.run) {
+          run.pi = st.run.pi || 0;
+          if (st.run.running) { run.endAt = st.run.endAt; run.remain = run.endAt - Date.now(); run.running = true; clearInterval(tickId); tickId = setInterval(tick, 250); }
+          else run.remain = st.run.remain;
+          drawRun(); tick();
+        }
+      }
+      kv.get('photos').then(v => {
+        if (!v || el.hidden) return;
+        photos = v.photos || {}; extra = v.extra || [];
+        if (fin) showFinish(); else { const box = $('.ckph', stage); if (box) { box.outerHTML = promptHTML(i); bindPh(); } }
+      });
+      if (window.SG2) SG2.toast('Продолжаем готовку', st.fin ? 'Блюдо готово — кадры на месте' : `Шаг ${i + 1} из ${steps.length}${run && run.running ? ' · таймер идёт' : ''}`, '🔥', { ms: 3200 });
+    }
+    function resume() {
+      const st = store.get('cookNow', null);
+      if (!st || !byId[st.id] || Date.now() - st.ts > 6 * 3600e3) { if (st) forget(); return; }
+      open(st.id, st.kind, st);
+    }
     function close(fromPop) {
       if (el.hidden) return;
-      stopRun(); clearTimeout(autoT);
+      stopRun(); clearTimeout(autoT); forget();
       el.classList.remove('open'); fx.release('cook');
       try { if (fx.hasTTS) speechSynthesis.cancel(); } catch (e) { /* нет */ }
       if (!sheetOpen()) document.documentElement.classList.remove('lock');
@@ -2405,6 +2447,7 @@ ${s.tm ? '' : '<div class="ck-tap">Нажмите «Дальше», когда �
         run = { phases: s.tm.sides ? [{ n: 'Сторона 1', d: s.tm.sec }, { n: 'Сторона 2', d: s.tm.sec }] : [{ n: 'Таймер', d: s.tm.sec }], pi: 0, remain: s.tm.sec * 1000, endAt: 0, running: false };
         drawRun();
       }
+      persist();
       fx.say(`Шаг ${i + 1}. ${s.t}`, queue);
       if (moments[i] && !photos[moments[i]]) fx.say('Хороший кадр для Instagram — сфоткайте.', true);
     }
@@ -2421,9 +2464,9 @@ ${s.tm ? '' : '<div class="ck-tap">Нажмите «Дальше», когда �
       if (!run) return;
       if (run.pi >= run.phases.length) { run.pi = 0; run.remain = run.phases[0].d * 1000; }
       fx.unlock(); run.running = true; run.endAt = Date.now() + run.remain;
-      clearInterval(tickId); tickId = setInterval(tick, 250); drawRun(); buzz(10);
+      clearInterval(tickId); tickId = setInterval(tick, 250); drawRun(); buzz(10); persist();
     }
-    function pauseRun() { if (!run || !run.running) return; run.remain = run.endAt - Date.now(); run.running = false; clearInterval(tickId); drawRun(); }
+    function pauseRun() { if (!run || !run.running) return; run.remain = run.endAt - Date.now(); run.running = false; clearInterval(tickId); drawRun(); persist(); }
     function stopRun() { clearInterval(tickId); run = null; }
     function tick() {
       if (!run || !run.running) return;
@@ -2432,7 +2475,7 @@ ${s.tm ? '' : '<div class="ck-tap">Нажмите «Дальше», когда �
         run.pi++;
         if (run.pi < run.phases.length) {
           alarm('Переверните!', 'Вторая сторона', 'Переверните стейк!');
-          run.remain = run.phases[run.pi].d * 1000; run.endAt = Date.now() + run.remain;
+          run.remain = run.phases[run.pi].d * 1000; run.endAt = Date.now() + run.remain; persist();
         } else {
           clearInterval(tickId); run.running = false; run.remain = 0; drawRun();
           if (i < steps.length - 1) { alarm('Время!', 'Переходим к следующему шагу', 'Время вышло.'); autoT = setTimeout(() => { if (!el.hidden) show(i + 1, 'r', true); }, 2200); }
@@ -2457,7 +2500,7 @@ ${s.tm ? '' : '<div class="ck-tap">Нажмите «Дальше», когда �
       const f = inp.files && inp.files[0]; if (!f) return;
       try {
         const src = await shrink(f), m = inp.dataset.ckph;
-        if (m === 'extra') extra.push(src); else photos[m] = src; used = false;
+        if (m === 'extra') extra.push(src); else photos[m] = src; used = false; persistPh(); persist();
         buzz([12, 40, 12]); if (inp.isConnected) fx.burstAt(inp.parentElement, 14, 60);
         if (window.SG2) SG2.toast('Кадр сохранён', 'В конце соберём из него сторис или коллаж', '📸', { ms: 2400 });
         if (el.hidden) return;
@@ -2477,7 +2520,7 @@ ${s.tm ? '' : '<div class="ck-tap">Нажмите «Дальше», когда �
       });
     })();
     const popClose = () => { if (el.classList.contains('open') && photoList().length && !used) { history.pushState({ cook: 1 }, '', location.hash); if (keepAsk()) close(); } else close(true); };
-    return { open, close, popClose, tryClose: () => { if (keepAsk()) close(); }, saved: () => { used = true; }, photos: () => ({ cut: curCook.id, list: photoList() }) };
+    return { open, close, popClose, tryClose: () => { if (keepAsk()) close(); }, saved: () => { used = true; persist(); }, resume, photos: () => ({ cut: curCook.id, list: photoList() }) };
   })();
 
   // ---------------- симулятор прожарки ----------------
@@ -2812,6 +2855,7 @@ ${res.map((r, k) => { const m = Math.max(55, Math.round(97 * r.s / top)), v = va
   setTab((location.hash || '').slice(1) || store.get('tab', 'steaks'));
   countUp();
   revealScan(document);
+  try { cook.resume(); } catch (e) { /* не страшно */ }
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     const hadSW = !!navigator.serviceWorker.controller;
     window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }); }).catch(() => {}); });
