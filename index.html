@@ -1977,7 +1977,7 @@ details.spick>summary small{font-size:12px;color:var(--muted)}
     gr.addColorStop(0, 'rgba(255,230,180,1)'); gr.addColorStop(.25, 'rgba(255,160,70,.9)'); gr.addColorStop(1, 'rgba(255,80,20,0)');
     g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
     let W = 0, H = 0, parts = [], raf = 0, visible = true, active = true;
-    const resize = () => { const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const resize = () => { const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; const w = Math.round(W * dpr), h = Math.round(H * dpr); if (!w || !h || (cv.width === w && cv.height === h)) return; cv.width = w; cv.height = h; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     const spawn = y => ({ x: Math.random() * W, y: y == null ? H + 8 : y, s: Math.random() * 10 + 4, vy: -(Math.random() * .7 + .3), vx: (Math.random() - .5) * .35, life: 0, max: 160 + Math.random() * 220, ph: Math.random() * 6 });
     function frame() {
       ctx.clearRect(0, 0, W, H);
@@ -2013,8 +2013,10 @@ details.spick>summary small{font-size:12px;color:var(--muted)}
   // ---------------- вкладки ----------------
   const TABS = ['steaks', 'done', 'timer', 'shop', 'fun', 'me'];
   let tab = null; const scrolls = {};
+  let tabT = 0;
   function setTab(t) {
     if (!TABS.includes(t)) t = 'steaks';
+    const first = tab == null;
     if (t === tab) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
     const dir = tab == null ? 'up' : (TABS.indexOf(t) > TABS.indexOf(tab) ? 'r' : 'l');
     if (tab) scrolls[tab] = window.scrollY;
@@ -2033,8 +2035,8 @@ details.spick>summary small{font-size:12px;color:var(--muted)}
     embers.toggle(t === 'steaks');
     if (t === 'done') sim.update();
     if (t === 'fun') quiz.render();
-    bus.emit('tab', t);
-    revealScan($(`[data-pane="${t}"]`));
+    clearTimeout(tabT);
+    tabT = setTimeout(() => { if (tab !== t) return; bus.emit('tab', t); revealScan($(`[data-pane="${t}"]`)); }, first ? 0 : 140);
   }
   $('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) { buzz(6); setTab(b.dataset.tab); } });
 
@@ -2206,10 +2208,11 @@ ${kbjuHTML(c)}
     $$('.spane', sheet).forEach(p => { const on = p.dataset.sp === t; p.hidden = !on; if (on) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } });
   }
   let syRaf = 0, syLast = -1;
+  const vtOK = () => !!document.startViewTransition && !reduce && !matchMedia('(pointer: coarse)').matches;
   function openSheet(id, noPush, src) {
     const c = byId[id]; if (!c) return;
     const srcImg = src && src.querySelector && src.querySelector('.cpic img, .cpic .bgimg, .cpic svg, .th img, .th .bgimg');
-    if (srcImg && document.startViewTransition && !reduce && !sheetOpen()) {
+    if (srcImg && vtOK() && !sheetOpen()) {
       srcImg.style.viewTransitionName = 'hero';
       document.documentElement.classList.add('vt');
       const heroOf = () => $('.shero img, .shero .bgimg, .shero svg', sheet);
@@ -2233,7 +2236,7 @@ ${kbjuHTML(c)}
     if (document.documentElement.classList.contains('vt')) addOpen(); else { requestAnimationFrame(() => requestAnimationFrame(addOpen)); setTimeout(addOpen, 90); }
     document.documentElement.classList.add('lock');
     scroller.scrollTop = 0; syLast = -1;
-    setSheetTab('done'); renderSheetLvl(); bus.emit('sheet:open', c);
+    setSheetTab('done'); renderSheetLvl(); bus.emit('sheet:open', c); embers.toggle(false);
     if (!noPush) history.pushState({ sheet: id }, '', location.hash);
     buzz(8);
   }
@@ -2243,12 +2246,12 @@ ${kbjuHTML(c)}
     if (!sheetOpen() || closing) return;
     closing = true;
     const root = document.documentElement;
-    const finish = () => { sheet.classList.remove('open'); box.style.transform = ''; $('.sheet-bg', sheet).style.opacity = ''; root.classList.remove('lock'); setTimeout(() => { closing = false; }, 60); };
+    const finish = () => { embers.toggle(tab === 'steaks'); sheet.classList.remove('open'); box.style.transform = ''; $('.sheet-bg', sheet).style.opacity = ''; root.classList.remove('lock'); setTimeout(() => { closing = false; }, 60); };
     // фото «возвращается» в карточку списка, если она видна на экране
     const card = cur && tab === 'steaks' && !$('#grid').hidden ? $(`#grid .card[data-cut="${cur.id}"]`) : null;
     const cImg = card && !card.hidden ? $('.cpic img, .cpic .bgimg, .cpic svg', card) : null;
     const r = cImg && cImg.getBoundingClientRect();
-    if (!viaDrag && cImg && document.startViewTransition && !reduce && r.bottom > 40 && r.top < innerHeight - 80) {
+    if (!viaDrag && cImg && vtOK() && r.bottom > 40 && r.top < innerHeight - 80) {
       const h = $('.shero img, .shero .bgimg, .shero svg', sheet);
       if (h) h.style.viewTransitionName = 'hero';
       box.style.viewTransitionName = 'sheetbox'; root.classList.add('vt');
@@ -3041,7 +3044,7 @@ ${res.map((r, k) => { const m = Math.max(55, Math.round(97 * r.s / top)), v = va
     const mkPuff = rgb => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, `rgba(${rgb},.55)`); gr.addColorStop(.5, `rgba(${rgb},.22)`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return c; };
     const puffW = mkPuff('255,255,255'), puffG = mkPuff('210,198,188');
     let W = 0, H = 0, flames = [], puffs = [], raf = 0, vis = false, tabOn = curTab === 'timer', heat = .35, steam = 0, smoke = 0, cut = null, lastIdx = -1;
-    const size = () => { const r = root.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; [fcv, scv].forEach(c => { c.width = W * d; c.height = H * d; }); fx2.setTransform(d, 0, 0, d, 0, 0); sx.setTransform(d, 0, 0, d, 0, 0); };
+    const size = () => { const r = root.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; const w = Math.round(W * d), h = Math.round(H * d); if (!w || !h || (fcv.width === w && fcv.height === h)) return; [fcv, scv].forEach(c => { c.width = w; c.height = h; }); fx2.setTransform(d, 0, 0, d, 0, 0); sx.setTransform(d, 0, 0, d, 0, 0); };
     function setCut(id) { if (cut === id || !byId[id]) return; cut = id; $$('use', s3d).forEach(u => u.setAttribute('href', '#s-' + id)); }
     function frame() {
       raf = 0; if (!vis || !tabOn || document.hidden) return;
@@ -3138,7 +3141,7 @@ ${res.map((r, k) => { const m = Math.max(55, Math.round(97 * r.s / top)), v = va
       const rated = all.filter(e => e.rating), avg = rated.length ? (rated.reduce((s, e) => s + e.rating, 0) / rated.length).toFixed(1).replace('.', ',') : '—';
       list.innerHTML = `<div class="jstats"><div><b>${all.length}</b><small>записей</small></div><div><b>${esc(byId[fav].name)}</b><small>любимый</small></div><div><b>${avg}</b><small>средняя оценка</small></div></div>`
         + all.map((e, k) => { const c = byId[e.cut] || D.cuts[0], L = D.lv[e.lvl] || D.lv[2]; return `<article class="jitem" style="--k:${k}">
-<div class="jpic">${e.photo ? `<img src="${e.photo}" alt="">` : pic(c.id)}</div>
+<div class="jpic">${e.photo ? `<img src="${e.photo}" alt="" decoding="async" loading="lazy">` : pic(c.id)}</div>
 <div class="jb"><div class="jtop"><b>${esc(c.name)}</b><span>${dateStr(e.ts)}</span></div>
 <div class="jmeta"><span class="jlv" style="--c:${L.c}"><i></i>${L.en}</span>${e.w ? `<span>${fmtW(e.w)}</span>` : ''}${e.th ? `<span>${nf(e.th)} см</span>` : ''}</div>
 ${e.rating ? `<div class="jstars">${starRow(e.rating)}</div>` : ''}${e.note ? `<p>${esc(e.note)}</p>` : ''}
@@ -3184,7 +3187,9 @@ ${e.rating ? `<div class="jstars">${starRow(e.rating)}</div>` : ''}${e.note ? `<
       const d = e.target.closest('[data-jdel]'); if (d) { if (confirm('Удалить запись из журнала?')) { await db.del(isNaN(+d.dataset.jdel) ? d.dataset.jdel : +d.dataset.jdel); render(); } }
     });
     $('#jAdd').addEventListener('click', () => form());
-    return { render, form };
+    let dirty = true;
+    const render2 = force => { if (!force && !dirty) return; dirty = false; return render(); };
+    return { render: () => render2(true), lazy: () => render2(false), form };
   })();
 
   // ================= карточка для сторис =================
@@ -3473,7 +3478,7 @@ ${tipF ? `<path class="link" d="M${tipT[0]} ${tipT[1]} Q ${(tipT[0] + tipF[0]) /
   bus.on('cook:done', d => { prog.xp(30, 'Готовка по шагам'); prog.award('first'); if (d.kind === 'r') prog.award('chef'); if (/Су-вид/i.test(d.title)) prog.award('sousvide'); if (d.cut === 'tomahawk') prog.award('tomahawk'); prog.night(); });
   bus.on('party:done', d => { prog.xp(40, 'Вечеринка'); prog.award('first'); if (d.guests.length >= 4) prog.award('party'); prog.night(); });
   bus.on('quiz:done', () => { prog.xp(5); prog.award('quiz'); });
-  bus.on('tab', t => { if (t === 'me') { prog.renderRank(); prog.renderAch(); journal.render(); renderSettings(); } if (t === 'fun') setFun(store.get('fun', 'quiz')); });
+  bus.on('tab', t => { if (t === 'me') { prog.renderRank(); prog.renderAch(); journal.lazy(); renderSettings(); } if (t === 'fun') setFun(store.get('fun', 'quiz')); });
 
   // ================= настройки =================
   const tilt = (() => {
@@ -3490,7 +3495,7 @@ ${tipF ? `<path class="link" d="M${tipT[0]} ${tipT[1]} Q ${(tipT[0] + tipF[0]) /
       else { root.classList.remove('tilt'); }
       on = v; store.set('tilt', v); renderSettings();
     }
-    if (on) { bind(); document.addEventListener('click', async () => { if (asked) return; asked = true; await ask(); }, { once: true }); }
+    if (on) { on = false; store.set('tilt', false); } // iOS не помнит разрешение — не дёргаем при каждом запуске
     document.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
       const c = e.target.closest('.card, .rcard'); if (!c) return;

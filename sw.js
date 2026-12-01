@@ -1,4 +1,4 @@
-const C='steak-v1796115842';
+const C='steak-v1796116583';
 const FILES=["./","index.html","manifest.webmanifest","apple-touch-icon.png","icon-192.png","icon-512.png","photos/filet.jpg","photos/ribeye.jpg","photos/cowboy.jpg","photos/tomahawk.jpg","photos/strip.jpg","photos/porter.jpg","photos/picanha.jpg","photos/topsirloin.jpg","photos/tritip.jpg","photos/flatiron.jpg","photos/denver.jpg","photos/chuckroll.jpg","photos/shortrib.jpg","photos/skirt.jpg","photos/hanger.jpg","photos/flank.jpg","photos/tbone.jpg","photos/chateau.jpg","photos/bavette.jpg","photos/lv1.jpg","photos/lv2.jpg","photos/lv3.jpg","photos/lv5.jpg","fonts/Manrope-normal-cyrillic.woff2","fonts/Manrope-normal-latin.woff2","fonts/PlayfairDisplay-italic-cyrillic.woff2","fonts/PlayfairDisplay-italic-latin.woff2","fonts/PlayfairDisplay-normal-cyrillic.woff2","fonts/PlayfairDisplay-normal-latin.woff2"];
 // установка: страницу и иконки берём свежими с сервера, неизменные фото и шрифты — из старого кэша (не качаем 3 МБ заново)
 const IMM={test:f=>f.startsWith('photos/')||f.startsWith('fonts/')};
